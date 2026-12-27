@@ -4,7 +4,7 @@ import { signedIn } from '../access'
 export const Inquiries: CollectionConfig = {
   slug: 'inquiries',
   labels: { singular: 'Inquiry', plural: 'Inquiries' },
-  admin: { useAsTitle: 'name', group: 'Inbox', defaultColumns: ['name', 'subject', 'stage', 'createdAt'] },
+  admin: { useAsTitle: 'name', group: 'Inbox', defaultColumns: ['name', 'about', 'subject', 'stage', 'createdAt'] },
   // The public form saves through the server, so nothing here is open to visitors.
   access: { read: signedIn, create: signedIn, update: signedIn, delete: signedIn },
   hooks: {
@@ -17,7 +17,7 @@ export const Inquiries: CollectionConfig = {
           await req.payload.sendEmail({
             to: site.email,
             replyTo: doc.email,
-            subject: `New portrait inquiry from ${doc.name}`,
+            subject: `New ${doc.about || 'portrait'} inquiry from ${doc.name}`,
             text: [doc.subject, doc.deadline && `Deadline: ${doc.deadline}`, doc.message, `Reply to: ${doc.email} ${doc.phone || ''}`]
               .filter(Boolean)
               .join('\n\n'),
@@ -39,10 +39,20 @@ export const Inquiries: CollectionConfig = {
       })),
       admin: { position: 'sidebar' },
     },
+    {
+      name: 'about',
+      type: 'select',
+      defaultValue: 'portrait',
+      options: [
+        { label: 'A portrait', value: 'portrait' },
+        { label: 'Ink and watercolor', value: 'drawing' },
+        { label: 'A painting', value: 'painting' },
+      ],
+    },
     { name: 'name', type: 'text', required: true },
     { name: 'email', type: 'email', required: true },
     { name: 'phone', type: 'text' },
-    { name: 'subject', label: 'Who the portrait is of', type: 'text' },
+    { name: 'subject', label: 'What they would like', type: 'text' },
     { name: 'deadline', type: 'text' },
     { name: 'message', type: 'textarea' },
     { name: 'notes', label: 'Your private notes', type: 'textarea' },

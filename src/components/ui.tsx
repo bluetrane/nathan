@@ -112,7 +112,7 @@ export function Closeups({ work, children }: { work: Artwork; children?: ReactNo
 
 export function Start({ children = 'Start a portrait' }: { children?: ReactNode }) {
   return (
-    <a className="start" href="/commissions#inquire">
+    <a className="start" href="/portraits#inquire">
       {children}
     </a>
   )

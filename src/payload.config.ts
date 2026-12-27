@@ -11,7 +11,7 @@ import { Artworks } from './collections/Artworks'
 import { Inquiries } from './collections/Inquiries'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
-import { About, Commissions, Home, Site } from './globals'
+import { About, Commissions, Drawings, Home, Paintings, Site } from './globals'
 import { dataDir } from './lib/dataDir'
 import { migrations } from './migrations'
 
@@ -32,7 +32,7 @@ export default buildConfig({
     meta: { titleSuffix: ' | Nathan Wakeman' },
   },
   collections: [Artworks, Media, Inquiries, Users],
-  globals: [Home, Commissions, About, Site],
+  globals: [Home, Commissions, Drawings, Paintings, About, Site],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'development-only',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

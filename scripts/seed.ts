@@ -60,6 +60,11 @@ await payload.updateGlobal({
   } as any,
 })
 await payload.updateGlobal({ slug: 'commissions', data: { ...c.commissions, image: await photo(c.commissions.image) } })
+await payload.updateGlobal({
+  slug: 'drawings',
+  data: { ...c.drawings, kinds: await Promise.all(c.drawings.kinds.map(async (k: any) => ({ ...k, image: await photo(k.image) }))) },
+})
+await payload.updateGlobal({ slug: 'paintings', data: c.paintings })
 await payload.updateGlobal({ slug: 'about', data: { ...c.about, photo: await photo(c.about.photo) } })
 await payload.updateGlobal({ slug: 'site', data: c.site })
 payload.logger.info(`Added ${works.size} pieces and ${media.size} photos.`)

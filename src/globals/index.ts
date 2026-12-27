@@ -13,11 +13,12 @@ const blocks: Block[] = [
     heading,
     text,
     { name: 'image', type: 'upload', relationTo: 'media' },
-    { name: 'steps', type: 'array', maxRows: 3, admin: { description: 'Up to three moments, one short sentence each. The full list lives on the Commissions page.' }, fields: [{ name: 'title', type: 'text', required: true }, text] },
+    { name: 'steps', type: 'array', maxRows: 3, admin: { description: 'Up to three moments, one short sentence each. The full list lives on the Portraits page.' }, fields: [{ name: 'title', type: 'text', required: true }, text] },
     { name: 'linkLabel', type: 'text', defaultValue: 'How a commission works' },
   ] },
   { slug: 'prices', labels: { singular: 'Prices', plural: 'Prices' }, fields: [heading, text] },
-  { slug: 'gallery', labels: { singular: 'Gallery', plural: 'Galleries' }, fields: [heading, text, { name: 'group', type: 'select', required: true, options: [...groups] }] },
+  { slug: 'gallery', labels: { singular: 'Gallery', plural: 'Galleries' }, fields: [heading, text, { name: 'group', type: 'select', required: true, options: [...groups] }, { name: 'linkLabel', label: 'Link to the Paintings page', type: 'text' }] },
+  { slug: 'drawings', labels: { singular: 'Ink and watercolor', plural: 'Ink and watercolor' }, fields: [heading, text, { name: 'image', type: 'upload', relationTo: 'media' }, { name: 'linkLabel', type: 'text', defaultValue: 'See ink and watercolor' }] },
   { slug: 'letter', labels: { singular: 'Quote', plural: 'Quotes' }, fields: [{ name: 'quote', type: 'textarea', required: true }, { name: 'by', type: 'text' }, { name: 'linkLabel', type: 'text', defaultValue: 'Read the letter' }] },
 ]
 
@@ -44,7 +45,7 @@ export const Home: GlobalConfig = {
 
 export const Commissions: GlobalConfig = {
   slug: 'commissions',
-  label: 'Commissions and prices',
+  label: 'Portraits and prices',
   access,
   admin: { group: 'Site' },
   fields: [
@@ -83,6 +84,43 @@ export const Commissions: GlobalConfig = {
     },
     { name: 'thanks', label: 'Message after the form is sent', type: 'text', defaultValue: 'Thank you. Nathan will write back to you personally.' },
   ],
+}
+
+const ask = [
+  { name: 'askHeading', label: 'Heading beside the form', type: 'text' as const },
+  { name: 'askText', label: 'Text beside the form', type: 'textarea' as const },
+]
+
+export const Drawings: GlobalConfig = {
+  slug: 'drawings',
+  label: 'Ink and watercolor',
+  access,
+  admin: { group: 'Site' },
+  fields: [
+    heading,
+    text,
+    {
+      name: 'kinds',
+      label: 'What Nathan draws',
+      labels: { singular: 'Kind of drawing', plural: 'Kinds of drawing' },
+      type: 'array',
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        text,
+        { name: 'price', type: 'text', admin: { description: 'Leave empty to say nothing about price.' } },
+        { name: 'image', label: 'Example', type: 'upload', relationTo: 'media' },
+      ],
+    },
+    ...ask,
+  ],
+}
+
+export const Paintings: GlobalConfig = {
+  slug: 'paintings',
+  label: 'Paintings',
+  access,
+  admin: { group: 'Site' },
+  fields: [heading, text, { name: 'seriesHeading', label: 'Night scenes heading', type: 'text' }, { name: 'seriesText', label: 'Night scenes text', type: 'textarea' }, ...ask],
 }
 
 export const About: GlobalConfig = {

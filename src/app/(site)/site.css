@@ -89,6 +89,13 @@ figcaption a:hover { text-decoration: underline }
 .words p { color: var(--soft); max-width: 46ch }
 .words .start { margin-top: 14px }
 
+/* The top of a landing page */
+.lede { display: grid; grid-template-columns: 5fr 6fr; gap: 24px 8vw; align-items: start; padding-top: clamp(40px, 7vw, 112px) }
+.lede p { font-size: 19px; font-weight: 300; line-height: 1.6; max-width: 34em }
+.lede .start { margin-top: 28px }
+.onward { display: inline-block; margin-top: 24px; padding-block: 8px }
+.price { margin-top: 16px; font-size: 19px; font-weight: 300 }
+
 /* Close-ups, hung at different heights */
 .window { overflow: hidden }
 .closeups { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(16px, 2vw, 32px); row-gap: calc(var(--space) * .5) }
@@ -107,6 +114,11 @@ figcaption a:hover { text-decoration: underline }
 .story.head { grid-template-columns: 4fr 6fr; align-items: center }
 .story .window img, .story figure img { width: 100% }
 .story .start { margin-top: 28px }
+
+/* Kinds of drawing, hung left and right in turn */
+.kinds .story:nth-child(even) { grid-template-columns: 4fr 6fr }
+.kinds .story:nth-child(even) figure { order: 2 }
+.kinds img { max-height: 84svh; width: auto }
 
 /* How it begins: a picture with three moments beneath it. Phones get their own order and spacing below. */
 .meeting { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(16px, 2vw, 32px) }
@@ -196,7 +208,8 @@ form .start { justify-self: start }
   .top nav { display: none }
   .name { font-size: 16px; letter-spacing: .24em }
   .menu { display: block }
-  .split, .story, .story.head, .about-piece { grid-template-columns: minmax(0, 1fr) }
+  .split, .lede, .story, .story.head, .kinds .story:nth-child(even), .about-piece { grid-template-columns: minmax(0, 1fr) }
+  .kinds .story:nth-child(even) figure { order: 0 }
   .piece { padding: 0; width: 100% }
   .piece img { width: 100%; max-height: none }
   .words { justify-items: start; text-align: start; gap: 16px; padding-top: 44px }

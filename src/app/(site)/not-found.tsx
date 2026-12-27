@@ -3,7 +3,7 @@ export default function NotFound() {
     <div className="band head">
       <h1>That page isn’t here</h1>
       <p>
-        <a href="/work">See Nathan’s work</a>
+        <a href="/paintings">See Nathan’s paintings</a>
       </p>
     </div>
   )

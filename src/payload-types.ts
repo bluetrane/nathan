@@ -94,12 +94,16 @@ export interface Config {
   globals: {
     home: Home;
     commissions: Commission;
+    drawings: Drawing;
+    paintings: Painting;
     about: About;
     site: Site;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
     commissions: CommissionsSelect<false> | CommissionsSelect<true>;
+    drawings: DrawingsSelect<false> | DrawingsSelect<true>;
+    paintings: PaintingsSelect<false> | PaintingsSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
     site: SiteSelect<false> | SiteSelect<true>;
   };
@@ -139,7 +143,7 @@ export interface Artwork {
   id: number;
   title: string;
   image: number | Media;
-  group: 'portraits' | 'night' | 'places' | 'still-life';
+  group: 'portraits' | 'drawings' | 'night' | 'places' | 'still-life';
   year?: string | null;
   medium?: string | null;
   size?: string | null;
@@ -240,6 +244,7 @@ export interface Media {
 export interface Inquiry {
   id: number;
   stage?: ('new' | 'replied' | 'booked' | 'painting' | 'delivered' | 'closed') | null;
+  about?: ('portrait' | 'drawing' | 'painting') | null;
   name: string;
   email: string;
   phone?: string | null;
@@ -461,6 +466,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface InquiriesSelect<T extends boolean = true> {
   stage?: T;
+  about?: T;
   name?: T;
   email?: T;
   phone?: T;
@@ -577,7 +583,7 @@ export interface Home {
             text?: string | null;
             image?: (number | null) | Media;
             /**
-             * Up to three moments, one short sentence each. The full list lives on the Commissions page.
+             * Up to three moments, one short sentence each. The full list lives on the Portraits page.
              */
             steps?:
               | {
@@ -601,10 +607,20 @@ export interface Home {
         | {
             heading?: string | null;
             text?: string | null;
-            group: 'portraits' | 'night' | 'places' | 'still-life';
+            group: 'portraits' | 'drawings' | 'night' | 'places' | 'still-life';
+            linkLabel?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'gallery';
+          }
+        | {
+            heading?: string | null;
+            text?: string | null;
+            image?: (number | null) | Media;
+            linkLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'drawings';
           }
         | {
             quote: string;
@@ -661,6 +677,46 @@ export interface Commission {
     note?: string | null;
   };
   thanks?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drawings".
+ */
+export interface Drawing {
+  id: number;
+  heading?: string | null;
+  text?: string | null;
+  kinds?:
+    | {
+        title: string;
+        text?: string | null;
+        /**
+         * Leave empty to say nothing about price.
+         */
+        price?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  askHeading?: string | null;
+  askText?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "paintings".
+ */
+export interface Painting {
+  id: number;
+  heading?: string | null;
+  text?: string | null;
+  seriesHeading?: string | null;
+  seriesText?: string | null;
+  askHeading?: string | null;
+  askText?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -757,6 +813,17 @@ export interface HomeSelect<T extends boolean = true> {
               heading?: T;
               text?: T;
               group?: T;
+              linkLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        drawings?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              image?: T;
+              linkLabel?: T;
               id?: T;
               blockName?: T;
             };
@@ -817,6 +884,43 @@ export interface CommissionsSelect<T extends boolean = true> {
         note?: T;
       };
   thanks?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drawings_select".
+ */
+export interface DrawingsSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  kinds?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        price?: T;
+        image?: T;
+        id?: T;
+      };
+  askHeading?: T;
+  askText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "paintings_select".
+ */
+export interface PaintingsSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  seriesHeading?: T;
+  seriesText?: T;
+  askHeading?: T;
+  askText?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

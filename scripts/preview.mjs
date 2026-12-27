@@ -43,8 +43,7 @@ const relink = (h) =>
   h
     .replace(/<script\b[\s\S]*?<\/script>/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
-    .replaceAll('href="/commissions#inquire"', 'href="#inquire"')
-    .replaceAll('href="/commissions#prices"', 'href="#prices"')
+    .replace(/href="\/[^"#]*#([^"]+)"/g, 'href="#$1"')
     .replace(/href="(\/[^"#]*)"/g, (_, u) => `href="#${id(u)}"`)
 
 let css = ''
@@ -72,7 +71,7 @@ fs.writeFileSync(
 <head>
 <meta charset="utf-8">
 <title>Nathan Wakeman site draft</title>
-<meta name="claude:search" content="A design draft of a portrait painter's website, with a homepage, a gallery of paintings, a page for each piece, commission prices and an inquiry form. White gallery walls, thin sans serif headings and black buttons.">
+<meta name="claude:search" content="A design draft of a portrait painter's website, with a homepage, a page for each kind of work, prices and inquiry forms. White gallery walls, thin sans serif headings and black buttons.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>${css}
 .view[hidden] { display: none }</style>
@@ -87,7 +86,6 @@ ${footer}
 {
   const views = [...document.querySelectorAll('.view')]
   // Links open a page at the top. Back and forward return to where the reader was.
-  const parts = { inquire: 'commissions', prices: 'commissions' }
   const here = () => location.hash.slice(1) || 'home'
   const places = {}
   let now = here()
@@ -98,20 +96,20 @@ ${footer}
   })
   const show = () => {
     const want = here()
-    const name = parts[want] ?? want
-    const view = views.find((v) => v.dataset.view === name)
+    const part = document.getElementById(want)
+    const view = part?.closest('.view') ?? views.find((v) => v.dataset.view === want)
     if (!view) return
     views.forEach((v) => { v.hidden = v !== view })
     document.querySelector('.menu').open = false
     scrollTo(0, fresh ? 0 : (places[want] ?? 0))
-    if (fresh && parts[want]) document.getElementById(want).scrollIntoView()
+    if (fresh && part) part.scrollIntoView()
     now = want
     fresh = false
     dispatchEvent(new Event('scroll'))
   }
   addEventListener('hashchange', () => (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(show) : show()))
   show()
-  document.querySelector('form').addEventListener('submit', (e) => {
+  document.addEventListener('submit', (e) => {
     e.preventDefault()
     e.target.outerHTML = '<p class="sent" role="status">This is a draft, so nothing was sent. On the real site, this note goes straight to Nathan.</p>'
   })

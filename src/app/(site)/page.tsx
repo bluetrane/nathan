@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Closeups, Paragraphs, Photo, Slides, Start, Wall } from '@/components/ui'
+import { Closeups, Paragraphs, Photo, Placeholder, Slides, Start, Wall } from '@/components/ui'
 import { Prices } from '@/components/commission'
 import { cms, getArtworks, photo, visible } from '@/lib/data'
 import type { Home } from '@/payload-types'
@@ -56,7 +56,7 @@ async function Block({ s }: { s: Section }) {
               </li>
             ))}
           </ol>
-          {s.linkLabel && <a href="/commissions">{s.linkLabel}</a>}
+          {s.linkLabel && <a href="/portraits">{s.linkLabel}</a>}
         </section>
       )
     }
@@ -84,6 +84,30 @@ async function Block({ s }: { s: Section }) {
             <Paragraphs text={s.text} />
           </div>
           {night ? <Slides works={works} label={s.heading ?? 'Paintings'} /> : <Wall works={works} />}
+          {s.linkLabel && (
+            <a className="onward" href="/paintings">
+              {s.linkLabel}
+            </a>
+          )}
+        </section>
+      )
+    }
+    case 'drawings': {
+      const m = photo(s.image)
+      return (
+        <section className="band story">
+          <figure data-reveal>
+            {m ? <Photo media={m} sizes="(max-width: 900px) 100vw, 55vw" /> : <Placeholder ratio="4 / 3">A drawing in ink and watercolor</Placeholder>}
+          </figure>
+          <div data-reveal>
+            <h2>{s.heading}</h2>
+            <Paragraphs text={s.text} />
+            {s.linkLabel && (
+              <a className="onward" href="/drawings">
+                {s.linkLabel}
+              </a>
+            )}
+          </div>
         </section>
       )
     }

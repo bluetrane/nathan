@@ -21,8 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const links = [
-  ['/work', 'Work'],
-  ['/commissions', 'Commissions'],
+  ['/portraits', 'Portraits'],
+  ['/drawings', 'Ink and watercolor'],
+  ['/paintings', 'Paintings'],
   ['/about', 'About'],
 ]
 
@@ -67,7 +68,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
           <div>{nav}</div>
           <div>
             {site.instagram && <a href={site.instagram}>Instagram</a>}
-            <small>All paintings © Nathan Wakeman</small>
+            <small>All work © Nathan Wakeman</small>
           </div>
         </footer>
       </body>

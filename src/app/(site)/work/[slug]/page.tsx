@@ -23,7 +23,7 @@ export default async function PiecePage({ params }: Props) {
   const label = [work.year, work.medium, work.size].filter(Boolean).join(', ')
   const process = (work.process ?? []).filter((p) => photo(p.image) || isDraftSite)
   const home = photo(work.atHome?.image)
-  const more = (await getArtworks(portrait ? undefined : work.group)).filter((w) => w.id !== work.id).slice(0, 4)
+  const more = (await getArtworks(work.group)).filter((w) => w.id !== work.id).slice(0, 4)
 
   return (
     <article>
@@ -43,7 +43,7 @@ export default async function PiecePage({ params }: Props) {
           {portrait ? (
             <Start />
           ) : (
-            work.status === 'available' && <a className="start" href="/commissions#inquire">Ask about this piece</a>
+            work.status === 'available' && <a className="start" href="/paintings#ask-painting">Ask about this piece</a>
           )}
         </header>
         <div data-reveal>
@@ -109,14 +109,14 @@ export default async function PiecePage({ params }: Props) {
       {portrait && (
         <section className="band ask">
           <h2>Have someone in mind?</h2>
-          <a href="/commissions#prices">See prices</a>
+          <a href="/portraits#prices">See prices</a>
           <Start />
         </section>
       )}
 
       {more.length > 0 && (
         <section className="band">
-          <h2>More work</h2>
+          <h2>{portrait ? 'More portraits' : 'More like this'}</h2>
           <Wall works={more} />
         </section>
       )}
