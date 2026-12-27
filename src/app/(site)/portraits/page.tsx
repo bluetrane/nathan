@@ -60,7 +60,7 @@ export default async function PortraitsPage({ searchParams }: Props) {
           <Prices />
           {c.deposit && (
             <div className="deposit">
-              <h3>Deposit</h3>
+              <h3>Deposit and refunds</h3>
               <Paragraphs text={c.deposit} />
             </div>
           )}
