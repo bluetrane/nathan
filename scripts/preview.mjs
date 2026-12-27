@@ -50,7 +50,11 @@ let css = ''
 for (const [, href] of shell.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)) {
   let text = await (await get(href)).text()
   for (const [whole, u] of text.matchAll(/url\(["']?([^"')]+)["']?\)/g))
-    if (!u.startsWith('data:')) text = text.replaceAll(whole, `url(${await save(new URL(u, new URL(href, base)).pathname)})`)
+    if (!u.startsWith('data:')) {
+      // Fonts go inline, because a sandboxed preview frame may refuse to load them as files.
+      const font = Buffer.from(await (await get(new URL(u, new URL(href, base)).pathname)).arrayBuffer())
+      text = text.replaceAll(whole, `url(data:font/woff2;base64,${font.toString('base64')})`)
+    }
   css += text
 }
 
