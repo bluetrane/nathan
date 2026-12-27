@@ -5,7 +5,7 @@ import type { Artwork, Media } from '@/payload-types'
 const file = (name?: string | null) => (name ? `/api/media/file/${encodeURIComponent(name)}` : '')
 
 export function Photo({ media, sizes, eager, className }: { media: Media; sizes: string; eager?: boolean; className?: string }) {
-  const versions = [media.sizes?.small, media.sizes?.large].filter((s) => s?.filename && s.width)
+  const versions = [media.sizes?.small, media.sizes?.large, eager ? media.sizes?.wall : null].filter((s) => s?.filename && s.width)
   const largest = versions.at(-1)
   return (
     <img

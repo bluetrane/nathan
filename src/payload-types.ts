@@ -223,6 +223,14 @@ export interface Media {
       filesize?: number | null;
       filename?: string | null;
     };
+    wall?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
   };
 }
 /**
@@ -435,6 +443,16 @@ export interface MediaSelect<T extends boolean = true> {
               filesize?: T;
               filename?: T;
             };
+        wall?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
       };
 }
 /**
@@ -628,6 +646,19 @@ export interface Commission {
     | null;
   priceNote?: string | null;
   deposit?: string | null;
+  finishing?: {
+    heading?: string | null;
+    text?: string | null;
+    options?:
+      | {
+          name: string;
+          text?: string | null;
+          price?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    note?: string | null;
+  };
   thanks?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -768,6 +799,21 @@ export interface CommissionsSelect<T extends boolean = true> {
       };
   priceNote?: T;
   deposit?: T;
+  finishing?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        options?:
+          | T
+          | {
+              name?: T;
+              text?: T;
+              price?: T;
+              id?: T;
+            };
+        note?: T;
+      };
   thanks?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -1108,6 +1108,48 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
+        },
+        "sizes_wall_url": {
+          "name": "sizes_wall_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "sizes_wall_width": {
+          "name": "sizes_wall_width",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "sizes_wall_height": {
+          "name": "sizes_wall_height",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "sizes_wall_mime_type": {
+          "name": "sizes_wall_mime_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "sizes_wall_filesize": {
+          "name": "sizes_wall_filesize",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "sizes_wall_filename": {
+          "name": "sizes_wall_filename",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         }
       },
       "indexes": {
@@ -1143,6 +1185,13 @@
           "name": "media_sizes_large_sizes_large_filename_idx",
           "columns": [
             "sizes_large_filename"
+          ],
+          "isUnique": false
+        },
+        "media_sizes_wall_sizes_wall_filename_idx": {
+          "name": "media_sizes_wall_sizes_wall_filename_idx",
+          "columns": [
+            "sizes_wall_filename"
           ],
           "isUnique": false
         }
@@ -2984,6 +3033,87 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
+    "commissions_finishing_options": {
+      "name": "commissions_finishing_options",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "text": {
+          "name": "text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "price": {
+          "name": "price",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "commissions_finishing_options_order_idx": {
+          "name": "commissions_finishing_options_order_idx",
+          "columns": [
+            "_order"
+          ],
+          "isUnique": false
+        },
+        "commissions_finishing_options_parent_id_idx": {
+          "name": "commissions_finishing_options_parent_id_idx",
+          "columns": [
+            "_parent_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "commissions_finishing_options_parent_id_fk": {
+          "name": "commissions_finishing_options_parent_id_fk",
+          "tableFrom": "commissions_finishing_options",
+          "tableTo": "commissions",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
     "commissions": {
       "name": "commissions",
       "columns": {
@@ -3024,6 +3154,27 @@
         },
         "deposit": {
           "name": "deposit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "finishing_heading": {
+          "name": "finishing_heading",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "finishing_text": {
+          "name": "finishing_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "finishing_note": {
+          "name": "finishing_note",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -3237,6 +3388,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "b0a2746e-1fa0-48d8-b3c8-466442bff2ee",
+  "id": "f2b790ae-8ae4-47aa-a387-9f836221552d",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

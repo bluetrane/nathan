@@ -31,15 +31,35 @@ export default async function CommissionsPage({ searchParams }: Props) {
       <section className="band split">
         <h2>Prices</h2>
         <div>
-        <Prices />
-        {c.deposit && (
-          <div className="deposit">
-            <h3>Deposit</h3>
-            <Paragraphs text={c.deposit} />
-          </div>
-        )}
+          <Prices />
+          {c.deposit && (
+            <div className="deposit">
+              <h3>Deposit</h3>
+              <Paragraphs text={c.deposit} />
+            </div>
+          )}
         </div>
       </section>
+      {!!c.finishing?.options?.length && (
+        <section className="band split">
+          <div className="intro">
+            <h2>{c.finishing.heading}</h2>
+            <Paragraphs text={c.finishing.text} />
+          </div>
+          <div>
+            <ul className="prices">
+              {c.finishing.options.map((o) => (
+                <li key={o.id} data-reveal>
+                  <h3>{o.name}</h3>
+                  <p>{o.text}</p>
+                  <strong>{o.price}</strong>
+                </li>
+              ))}
+            </ul>
+            {c.finishing.note && <p className="note">{c.finishing.note}</p>}
+          </div>
+        </section>
+      )}
       <section className="band split inquire" id="inquire">
         <div>
           <h2>Start a portrait</h2>

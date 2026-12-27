@@ -21,6 +21,7 @@ export const Media: CollectionConfig = {
     imageSizes: [
       { name: 'small', width: 720, withoutEnlargement: true, formatOptions: { format: 'webp', options: { quality: 78 } } },
       { name: 'large', width: 1800, withoutEnlargement: true, formatOptions: { format: 'webp', options: { quality: 80 } } },
+      { name: 'wall', width: 2880, withoutEnlargement: true, formatOptions: { format: 'webp', options: { quality: 76 } } },
     ],
   },
   fields: [

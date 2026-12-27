@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Closeups, Paragraphs, Photo, Slides, Start, Wall } from '@/components/ui'
 import { Prices } from '@/components/commission'
 import { cms, getArtworks, photo, visible } from '@/lib/data'
@@ -107,12 +108,12 @@ export default async function HomePage() {
     <>
       <section className="hero">
         {image && (
-          <figure>
-            <Photo media={image} sizes="(max-width: 900px) 100vw, 75vw" eager />
+          <figure style={{ '--r': (image.width ?? 4) / (image.height ?? 3) } as CSSProperties}>
+            <Photo media={image} sizes="100vw" eager />
             {work && (
               <figcaption>
                 <a href={`/work/${work.slug}`}>{work.title}</a>
-                {work.year && <span>{work.year}</span>}
+                <span>{[work.medium, work.size, work.year].filter(Boolean).join(', ')}</span>
               </figcaption>
             )}
           </figure>

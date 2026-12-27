@@ -69,6 +69,17 @@ export const Commissions: GlobalConfig = {
     },
     { name: 'priceNote', type: 'textarea' },
     { name: 'deposit', label: 'Deposit policy', type: 'textarea' },
+    {
+      name: 'finishing',
+      label: 'Framing and delivery',
+      type: 'group',
+      fields: [
+        heading,
+        text,
+        { name: 'options', type: 'array', fields: [{ name: 'name', type: 'text', required: true }, text, { name: 'price', type: 'text' }] },
+        { name: 'note', type: 'textarea' },
+      ],
+    },
     { name: 'thanks', label: 'Message after the form is sent', type: 'text', defaultValue: 'Thank you. Nathan will write back to you personally.' },
   ],
 }

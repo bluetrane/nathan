@@ -77,10 +77,11 @@ small { font-size: 14px; color: var(--soft) }
 .split > h2 { margin: 0 }
 .split .start { margin-top: 36px }
 
-/* The first screen belongs to the painting, whole and alone on the wall */
-.hero figure { width: fit-content; margin-inline: auto; padding-inline: var(--gutter) }
-.hero img { width: auto; max-height: calc(100svh - 176px) }
-figcaption { display: flex; gap: 1.2em; margin-top: 14px; font-size: 14px; color: var(--soft) }
+/* The painting runs edge to edge and is never cropped. Tall ones stop at 1.4 screens. */
+.hero figure { width: min(100%, calc(var(--r) * 140svh)); margin-inline: auto }
+.hero img { width: 100% }
+.hero figcaption { padding-inline: var(--gutter) }
+figcaption { display: flex; flex-wrap: wrap; gap: 0 1.2em; margin-top: 14px; font-size: 14px; color: var(--soft) }
 figcaption a { text-decoration: none }
 figcaption a:hover { text-decoration: underline }
 .words { display: grid; justify-items: center; text-align: center; gap: 20px; padding: calc(var(--space) * .85) var(--gutter) calc(var(--space) * .65) }
@@ -125,7 +126,7 @@ figcaption a:hover { text-decoration: underline }
 .prices li { display: grid; gap: 4px 32px; padding: 22px 0; border-top: 1px solid var(--line) }
 .prices li:last-child { border-bottom: 1px solid var(--line) }
 .prices p { color: var(--soft) }
-.prices li { grid-template-columns: 4fr 6fr auto; align-items: baseline }
+.prices li { grid-template-columns: 4fr 6fr 148px; align-items: baseline }
 .prices strong { font-weight: 300; font-size: 19px; text-align: right; white-space: nowrap }
 .note { margin-top: 20px; font-size: 15px; color: var(--soft) }
 .deposit { margin-top: 48px; display: grid; gap: 8px }
@@ -191,9 +192,8 @@ form .start { justify-self: start }
   .name { font-size: 16px; letter-spacing: .24em }
   .menu { display: block }
   .split, .story, .story.head, .about-piece { grid-template-columns: minmax(0, 1fr) }
-  .hero figure, .piece { padding: 0; width: 100% }
-  .hero img, .piece img { width: 100%; max-height: none }
-  .hero figcaption { padding-inline: var(--gutter) }
+  .piece { padding: 0; width: 100% }
+  .piece img { width: 100%; max-height: none }
   .words { justify-items: start; text-align: start; gap: 16px; padding-top: 44px }
 }
 @media (max-width: 700px) {
