@@ -1,0 +1,18 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+/data
+/seed
+/preview
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+# Artwork and personal content live in the CMS, never in this public repo
+*.heic
+*.HEIC
+*.jpg
+*.jpeg
+*.JPG
+*.webp

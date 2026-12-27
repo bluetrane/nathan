@@ -1,0 +1,88 @@
+import type { Block, GlobalConfig } from 'payload'
+import { signedIn } from '../access'
+import { groups } from '../lib/groups'
+
+const access = { read: () => true, update: signedIn }
+const heading = { name: 'heading', type: 'text' as const }
+const text = { name: 'text', type: 'textarea' as const }
+
+const blocks: Block[] = [
+  { slug: 'closeups', labels: { singular: 'Close-ups', plural: 'Close-ups' }, fields: [heading, text, { name: 'artwork', type: 'relationship', relationTo: 'artworks', required: true, admin: { description: 'Uses the close-ups saved on this piece.' } }] },
+  { slug: 'story', labels: { singular: 'Family story', plural: 'Family stories' }, fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }, heading, text] },
+  { slug: 'steps', labels: { singular: 'How it works', plural: 'How it works' }, fields: [heading, text] },
+  { slug: 'prices', labels: { singular: 'Prices', plural: 'Prices' }, fields: [heading, text] },
+  { slug: 'gallery', labels: { singular: 'Gallery', plural: 'Galleries' }, fields: [heading, text, { name: 'group', type: 'select', required: true, options: [...groups] }] },
+  { slug: 'letter', labels: { singular: 'Quote', plural: 'Quotes' }, fields: [{ name: 'quote', type: 'textarea', required: true }, { name: 'by', type: 'text' }, { name: 'linkLabel', type: 'text', defaultValue: 'Read the letter' }] },
+]
+
+export const Home: GlobalConfig = {
+  slug: 'home',
+  label: 'Homepage',
+  access,
+  admin: { group: 'Site' },
+  fields: [
+    {
+      name: 'hero',
+      type: 'group',
+      fields: [
+        { name: 'artwork', label: 'Lead piece', type: 'relationship', relationTo: 'artworks', required: true },
+        { name: 'image', label: 'Use a different photo (optional)', type: 'upload', relationTo: 'media' },
+        { name: 'heading', type: 'text', required: true },
+        text,
+        { name: 'button', type: 'text', defaultValue: 'Start a portrait' },
+      ],
+    },
+    { name: 'sections', type: 'blocks', blocks, admin: { description: 'Drag to reorder. Delete a section to hide it.' } },
+  ],
+}
+
+export const Commissions: GlobalConfig = {
+  slug: 'commissions',
+  label: 'Commissions and prices',
+  access,
+  admin: { group: 'Site' },
+  fields: [
+    heading,
+    text,
+    { name: 'image', type: 'upload', relationTo: 'media' },
+    {
+      name: 'steps',
+      label: 'How Nathan works',
+      type: 'array',
+      fields: [{ name: 'title', type: 'text', required: true }, text],
+    },
+    {
+      name: 'prices',
+      type: 'array',
+      fields: [
+        { name: 'name', type: 'text', required: true },
+        { name: 'detail', type: 'text' },
+        { name: 'size', type: 'text' },
+        { name: 'price', type: 'text', required: true },
+      ],
+    },
+    { name: 'priceNote', type: 'textarea' },
+    { name: 'deposit', label: 'Deposit policy', type: 'textarea' },
+    { name: 'thanks', label: 'Message after the form is sent', type: 'text', defaultValue: 'Thank you. Nathan will write back to you personally.' },
+  ],
+}
+
+export const About: GlobalConfig = {
+  slug: 'about',
+  label: 'About Nathan',
+  access,
+  admin: { group: 'Site' },
+  fields: [heading, text, { name: 'photo', type: 'upload', relationTo: 'media' }, { name: 'letterHeading', type: 'text' }, { name: 'letter', type: 'textarea', admin: { rows: 20 } }, { name: 'letterBy', type: 'text' }],
+}
+
+export const Site: GlobalConfig = {
+  slug: 'site',
+  label: 'Contact details',
+  access,
+  admin: { group: 'Settings' },
+  fields: [
+    { name: 'description', label: 'Description for search engines', type: 'textarea' },
+    { name: 'email', label: 'Send inquiries to', type: 'email', access: { read: ({ req }) => Boolean(req.user) } },
+    { name: 'instagram', type: 'text' },
+  ],
+}
