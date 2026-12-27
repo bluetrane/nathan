@@ -31,7 +31,7 @@ async function photo(p?: { file: string; alt: string }) {
 
 const works = new Map<string, number>()
 for (const [i, a] of c.artworks.entries()) {
-  const { image, details = [], process: steps = [], ...rest } = a
+  const { image, details = [], process: steps = [], atHome, ...rest } = a
   const doc = await payload.create({
     collection: 'artworks',
     draft: Boolean(rest.showsPeople),
@@ -41,6 +41,7 @@ for (const [i, a] of c.artworks.entries()) {
       image: await photo(image),
       details: await Promise.all(details.map(async (d: any) => ({ caption: d.caption, image: await photo(d) }))),
       process: await Promise.all(steps.map(async (s: any) => ({ title: s.title, note: s.note, image: await photo(s.image) }))),
+      atHome: atHome && { image: await photo(atHome.image), caption: atHome.caption },
       // Pieces that show people stay drafts until someone ticks the permission box.
       _status: rest.showsPeople ? 'draft' : 'published',
     },
@@ -59,7 +60,7 @@ await payload.updateGlobal({
   } as any,
 })
 await payload.updateGlobal({ slug: 'commissions', data: { ...c.commissions, image: await photo(c.commissions.image) } })
-await payload.updateGlobal({ slug: 'about', data: c.about })
+await payload.updateGlobal({ slug: 'about', data: { ...c.about, photo: await photo(c.about.photo) } })
 await payload.updateGlobal({ slug: 'site', data: c.site })
 payload.logger.info(`Added ${works.size} pieces and ${media.size} photos.`)
 process.exit(0)
