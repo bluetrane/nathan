@@ -1,4 +1,5 @@
 import { cms } from '@/lib/data'
+import { greeting } from '@/lib/greeting'
 import { siteURL } from '@/lib/siteURL'
 import type { Inquiry } from '@/payload-types'
 
@@ -69,12 +70,11 @@ export async function receiptIsDue(email: string) {
   return docs.length < 30 && !docs.some((d) => d.email.toLowerCase() === email.toLowerCase())
 }
 
-/** Thanks the person who wrote. It repeats nothing they typed except a name, and only if it reads like one. */
+/** Thanks the person who wrote. It repeats nothing they typed except a first name, and only if it reads like one. */
 export async function emailReceipt(doc: Inquiry) {
   const payload = await cms()
   const words = await payload.findGlobal({ slug: 'replies' })
-  const name = /^[\p{L}\p{M}'’. -]{1,40}$/u.test(doc.name) && !/\.\S/.test(doc.name) ? ` ${doc.name}` : ''
-  const message = `Hello${name},\n\n${words.emailText.trim()}`
+  const message = `${greeting(doc.name)},\n\n${words.emailText.trim()}`
   const small =
     'This confirmation is sent automatically, so a reply to it won’t reach me. I’ll write to you from my own address. If you didn’t write to me, you can ignore this email.'
   let receipt: 'sent' | 'failed' = 'sent'

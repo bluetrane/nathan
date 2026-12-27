@@ -170,29 +170,27 @@ export const Replies: GlobalConfig = {
       label: 'Message on the site',
       type: 'textarea',
       required: true,
-      defaultValue: () => `It means a lot to me when someone stops to look at my work and wants to know more, and I don’t take it lightly.
+      defaultValue: () => `It means a lot when someone stops to look at my work and wants to know more.
 
-I’ll read your note myself and write back to you within 48 hours. I’m looking forward to hearing more about what you have in mind.
+I’ll read your note myself and get back to you within 48 hours. I can’t wait to hear more about what you have in mind.
 
 Nathan`,
       admin: { rows: 7, description: 'Opens in a window over the page. A line about the confirmation email is added when one is sent.' },
     },
     { name: 'receipt', label: 'Send a confirmation email', type: 'checkbox', defaultValue: true, admin: { description: 'At most one a day to the same address.' } },
-    { name: 'emailSubject', label: 'Email subject', type: 'text', required: true, defaultValue: () => 'Your note reached me, thank you' },
+    { name: 'emailSubject', label: 'Email subject', type: 'text', required: true, defaultValue: () => 'Thank you for your note' },
     {
       name: 'emailText',
       label: 'Email message',
       type: 'textarea',
       required: true,
-      defaultValue: () => `Your note has reached me, and I’m grateful you took the time to write it.
+      defaultValue: () => `Thank you for writing to me. It means a great deal that you spent time with my work and wanted to know more.
 
-If you don’t have it all worked out yet, that’s fine. A rough idea is plenty to start with, and we can talk it through together.
-
-I’ll read what you wrote and write back to you myself within 48 hours. I’m looking forward to it.
+Your note has arrived safely. I read every one myself, and I will write back to you personally within 48 hours.
 
 Warmly,
 Nathan`,
-      admin: { rows: 10, description: 'Begins with "Hello" and their name. A line at the end says it was sent automatically and that replies to it do not reach you.' },
+      admin: { rows: 10, description: 'Begins with "Hello" and their first name. A line at the end says it was sent automatically and that replies to it do not reach you.' },
     },
   ],
 }

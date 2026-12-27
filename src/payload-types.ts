@@ -855,7 +855,7 @@ export interface Reply {
   receipt?: boolean | null;
   emailSubject: string;
   /**
-   * Begins with "Hello" and their name. A line at the end says it was sent automatically and that replies to it do not reach you.
+   * Begins with "Hello" and their first name. A line at the end says it was sent automatically and that replies to it do not reach you.
    */
   emailText: string;
   updatedAt?: string | null;
