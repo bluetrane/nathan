@@ -16,12 +16,19 @@ export const Media: CollectionConfig = {
     // Re-encoding the original strips its metadata, including GPS location.
     resizeOptions: { width: 3000, height: 3000, fit: 'inside', withoutEnlargement: true },
     formatOptions: { format: 'jpeg', options: { quality: 88 } },
+    // Photos are large and rarely change, so returning visitors keep them for a day.
+    modifyResponseHeaders: ({ headers }) => {
+      headers.set('Cache-Control', 'private, max-age=86400')
+      return headers
+    },
     adminThumbnail: 'small',
     focalPoint: true,
     imageSizes: [
       { name: 'small', width: 720, withoutEnlargement: true, formatOptions: { format: 'webp', options: { quality: 78 } } },
       { name: 'large', width: 1800, withoutEnlargement: true, formatOptions: { format: 'webp', options: { quality: 80 } } },
       { name: 'wall', width: 2880, withoutEnlargement: true, formatOptions: { format: 'webp', options: { quality: 76 } } },
+      // For link previews in messages and social apps, which want a light JPEG.
+      { name: 'share', width: 1200, withoutEnlargement: true, formatOptions: { format: 'jpeg', options: { quality: 80 } } },
     ],
   },
   fields: [

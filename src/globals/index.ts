@@ -1,10 +1,21 @@
-import type { Block, GlobalConfig } from 'payload'
+import type { Block, Field, GlobalConfig } from 'payload'
 import { signedIn } from '../access'
 import { groups } from '../lib/groups'
 
 const access = { read: () => true, update: signedIn }
 const heading = { name: 'heading', type: 'text' as const }
 const text = { name: 'text', type: 'textarea' as const }
+
+const search: Field = {
+  name: 'search',
+  label: 'In Google and in shared links',
+  type: 'group',
+  admin: { description: 'Optional. Leave these empty and the site writes them from the page.' },
+  fields: [
+    { name: 'title', type: 'text', maxLength: 70, admin: { description: 'About 60 characters. Say what the page offers and where.' } },
+    { name: 'description', type: 'textarea', maxLength: 200, admin: { description: 'One or two sentences, about 155 characters.' } },
+  ],
+}
 
 const blocks: Block[] = [
   { slug: 'closeups', labels: { singular: 'Close-ups', plural: 'Close-ups' }, fields: [heading, text, { name: 'artwork', type: 'relationship', relationTo: 'artworks', required: true, admin: { description: 'Uses the close-ups saved on this piece.' } }] },
@@ -40,6 +51,7 @@ export const Home: GlobalConfig = {
       ],
     },
     { name: 'sections', type: 'blocks', blocks, admin: { description: 'Drag to reorder. Delete a section to hide it.' } },
+    search,
   ],
 }
 
@@ -83,6 +95,7 @@ export const Commissions: GlobalConfig = {
       ],
     },
     { name: 'thanks', label: 'Message after the form is sent', type: 'text', defaultValue: 'Thank you. Nathan will write back to you personally.' },
+    search,
   ],
 }
 
@@ -113,6 +126,7 @@ export const Drawings: GlobalConfig = {
       ],
     },
     ...ask,
+    search,
   ],
 }
 
@@ -121,7 +135,7 @@ export const Paintings: GlobalConfig = {
   label: 'Paintings',
   access,
   admin: { group: 'Site' },
-  fields: [heading, text, { name: 'seriesHeading', label: 'Night scenes heading', type: 'text' }, { name: 'seriesText', label: 'Night scenes text', type: 'textarea' }, ...ask],
+  fields: [heading, text, { name: 'seriesHeading', label: 'Night scenes heading', type: 'text' }, { name: 'seriesText', label: 'Night scenes text', type: 'textarea' }, ...ask, search],
 }
 
 export const About: GlobalConfig = {
@@ -129,7 +143,7 @@ export const About: GlobalConfig = {
   label: 'About Nathan',
   access,
   admin: { group: 'Site' },
-  fields: [heading, text, { name: 'photo', type: 'upload', relationTo: 'media' }, { name: 'letterHeading', type: 'text' }, { name: 'letter', type: 'textarea', admin: { rows: 20 } }, { name: 'letterBy', type: 'text' }],
+  fields: [heading, text, { name: 'photo', type: 'upload', relationTo: 'media' }, { name: 'letterHeading', type: 'text' }, { name: 'letter', type: 'textarea', admin: { rows: 20 } }, { name: 'letterBy', type: 'text' }, search],
 }
 
 export const Site: GlobalConfig = {
@@ -140,6 +154,7 @@ export const Site: GlobalConfig = {
   fields: [
     { name: 'description', label: 'Description for search engines', type: 'textarea' },
     { name: 'email', label: 'Send inquiries to', type: 'email', access: { read: ({ req }) => Boolean(req.user) } },
-    { name: 'instagram', type: 'text' },
+    { name: 'instagram', type: 'text', admin: { description: 'The full address, starting with https://' } },
+    { name: 'area', label: 'Where Nathan works', type: 'text', defaultValue: 'Atlanta, Georgia', admin: { description: 'Shown at the foot of every page, and told to search engines.' } },
   ],
 }

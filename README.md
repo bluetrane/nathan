@@ -29,6 +29,12 @@ The site is at http://localhost:3000 and the admin is at `/admin`. The first vis
 
 Database changes apply when the site starts. Keep it to one replica, because SQLite lives on one volume.
 
+## Search engines
+
+Each page writes its own title, description, link preview and structured data from what is in the admin. `/sitemap.xml` lists every published piece and `/robots.txt` points to it. To choose the words yourself, use "In Google and in shared links" at the bottom of a page's admin screen.
+
+The site asks to be indexed only at its own domain, so set `SITE_URL` to that domain at launch. Drafts, localhost and `*.railway.app` addresses stay out of search. After launch, verify the domain in [Google Search Console](https://search.google.com/search-console) and submit the sitemap there.
+
 ## Drafts
 
 `DRAFT_SITE=1` shows unpublished pieces and labelled placeholders, and asks search engines to stay away. `DRAFT_PASSWORD` puts the whole site behind one shared password (any username works). On Railway a draft stays closed until it is set. Remove both to go public.

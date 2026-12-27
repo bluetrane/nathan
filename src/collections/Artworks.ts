@@ -124,7 +124,11 @@ export const Artworks: CollectionConfig = {
       name: 'permission',
       label: 'The family has given permission',
       type: 'checkbox',
-      admin: { position: 'sidebar', condition: (d) => Boolean(d.showsPeople) },
+      admin: {
+        position: 'sidebar',
+        condition: (d) => Boolean(d.showsPeople),
+        description: 'Published portraits can also turn up in Google image search, so make sure the family is happy with that.',
+      },
     },
   ],
 }

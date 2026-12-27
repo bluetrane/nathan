@@ -35,11 +35,12 @@ export async function loadContent(payload: Payload, c: any, read: (file: string)
     works.set(doc.slug!, doc.id)
   }
 
-  const { hero, sections } = c.home
+  const { hero, sections, search } = c.home
   await payload.updateGlobal({
     slug: 'home',
     data: {
       hero: { ...hero, artwork: works.get(hero.artwork) },
+      search,
       sections: await Promise.all(
         sections.map(async (s: any) => ({ ...s, artwork: s.artwork && works.get(s.artwork), image: await photo(s.image) })),
       ),

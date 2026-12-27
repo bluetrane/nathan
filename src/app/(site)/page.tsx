@@ -1,7 +1,9 @@
+import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 import { Closeups, Paragraphs, Photo, Placeholder, Slides, Start, Wall } from '@/components/ui'
 import { Prices } from '@/components/commission'
 import { cms, getArtworks, photo, visible } from '@/lib/data'
+import { inCity, pageMeta } from '@/lib/seo'
 import type { Home } from '@/payload-types'
 
 type Section = NonNullable<Home['sections']>[number]
@@ -122,6 +124,19 @@ async function Block({ s }: { s: Section }) {
         </section>
       )
   }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const payload = await cms()
+  const home = await payload.findGlobal({ slug: 'home', depth: 2 })
+  const site = await payload.findGlobal({ slug: 'site' })
+  return pageMeta({
+    path: '/',
+    title: `Nathan Wakeman, family portrait painter${await inCity()}`,
+    description: site.description,
+    image: photo(home.hero?.image) ?? photo(visible(home.hero?.artwork)?.image),
+    search: home.search,
+  })
 }
 
 export default async function HomePage() {

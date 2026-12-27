@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import { Inquire } from '@/components/inquire'
 import { Paragraphs, Slides, Wall } from '@/components/ui'
-import { cms, getArtworks } from '@/lib/data'
+import { cms, getArtworks, photo } from '@/lib/data'
+import { pageMeta } from '@/lib/seo'
 import { groups } from '@/lib/groups'
 
-export const metadata: Metadata = { title: 'Paintings' }
+export async function generateMetadata(): Promise<Metadata> {
+  const p = await (await cms()).findGlobal({ slug: 'paintings', depth: 1 })
+  return pageMeta({ path: '/paintings', title: 'Night scenes, landscapes and still life', description: p.text, image: photo((await getArtworks('night'))[0]?.image), search: p.search })
+}
 
 type Props = { searchParams: Promise<{ sent?: string }> }
 

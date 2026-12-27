@@ -1,8 +1,12 @@
 import type { Metadata } from 'next'
 import { Paragraphs, Photo, Placeholder, Start } from '@/components/ui'
 import { cms, isDraftSite, photo } from '@/lib/data'
+import { inCity, pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'About' }
+export async function generateMetadata(): Promise<Metadata> {
+  const a = await (await cms()).findGlobal({ slug: 'about', depth: 1 })
+  return pageMeta({ path: '/about', title: `About Nathan Wakeman, portrait painter${await inCity()}`, description: a.text || 'The story behind the painter, with a letter from the cousin he grew up with.', image: photo(a.photo), search: a.search })
+}
 
 export default async function AboutPage() {
   const a = await (await cms()).findGlobal({ slug: 'about', depth: 1 })

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Closeups, Paragraphs, Photo, Placeholder, Start, Wall } from '@/components/ui'
 import { getArtwork, getArtworks, isDraftSite, photo } from '@/lib/data'
+import { PieceData, pageMeta, pieceDescription, pieceTitle } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -9,8 +10,12 @@ const saleWords: Record<string, string> = { commission: 'Commissioned portrait',
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const work = await getArtwork((await params).slug)
-  return { title: work?.title, description: work?.artistNote?.slice(0, 155) }
+  if (!work) return {}
+  return pageMeta({ path: `/work/${work.slug}`, title: pieceTitle(work), description: pieceDescription(work), image: photo(work.image) })
 }
+
+const sectionOf = (group: string) =>
+  group === 'portraits' ? { name: 'Portraits', path: '/portraits' } : group === 'drawings' ? { name: 'Ink and watercolor', path: '/drawings' } : { name: 'Paintings', path: '/paintings' }
 
 const day = (d: string) => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
@@ -120,6 +125,7 @@ export default async function PiecePage({ params }: Props) {
           <Wall works={more} />
         </section>
       )}
+      <PieceData work={work} section={sectionOf(work.group)} />
     </article>
   )
 }

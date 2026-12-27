@@ -182,6 +182,9 @@ export interface Artwork {
    */
   order?: number | null;
   showsPeople?: boolean | null;
+  /**
+   * Published portraits can also turn up in Google image search, so make sure the family is happy with that.
+   */
   permission?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -228,6 +231,14 @@ export interface Media {
       filename?: string | null;
     };
     wall?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    share?: {
       url?: string | null;
       width?: number | null;
       height?: number | null;
@@ -462,6 +473,16 @@ export interface MediaSelect<T extends boolean = true> {
               filesize?: T;
               filename?: T;
             };
+        share?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
       };
 }
 /**
@@ -637,6 +658,19 @@ export interface Home {
           }
       )[]
     | null;
+  /**
+   * Optional. Leave these empty and the site writes them from the page.
+   */
+  search?: {
+    /**
+     * About 60 characters. Say what the page offers and where.
+     */
+    title?: string | null;
+    /**
+     * One or two sentences, about 155 characters.
+     */
+    description?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -682,6 +716,19 @@ export interface Commission {
     note?: string | null;
   };
   thanks?: string | null;
+  /**
+   * Optional. Leave these empty and the site writes them from the page.
+   */
+  search?: {
+    /**
+     * About 60 characters. Say what the page offers and where.
+     */
+    title?: string | null;
+    /**
+     * One or two sentences, about 155 characters.
+     */
+    description?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -711,6 +758,19 @@ export interface Drawing {
     | null;
   askHeading?: string | null;
   askText?: string | null;
+  /**
+   * Optional. Leave these empty and the site writes them from the page.
+   */
+  search?: {
+    /**
+     * About 60 characters. Say what the page offers and where.
+     */
+    title?: string | null;
+    /**
+     * One or two sentences, about 155 characters.
+     */
+    description?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -726,6 +786,19 @@ export interface Painting {
   seriesText?: string | null;
   askHeading?: string | null;
   askText?: string | null;
+  /**
+   * Optional. Leave these empty and the site writes them from the page.
+   */
+  search?: {
+    /**
+     * About 60 characters. Say what the page offers and where.
+     */
+    title?: string | null;
+    /**
+     * One or two sentences, about 155 characters.
+     */
+    description?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -741,6 +814,19 @@ export interface About {
   letterHeading?: string | null;
   letter?: string | null;
   letterBy?: string | null;
+  /**
+   * Optional. Leave these empty and the site writes them from the page.
+   */
+  search?: {
+    /**
+     * About 60 characters. Say what the page offers and where.
+     */
+    title?: string | null;
+    /**
+     * One or two sentences, about 155 characters.
+     */
+    description?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -752,7 +838,14 @@ export interface Site {
   id: number;
   description?: string | null;
   email?: string | null;
+  /**
+   * The full address, starting with https://
+   */
   instagram?: string | null;
+  /**
+   * Shown at the foot of every page, and told to search engines.
+   */
+  area?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -846,6 +939,12 @@ export interface HomeSelect<T extends boolean = true> {
               blockName?: T;
             };
       };
+  search?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -893,6 +992,12 @@ export interface CommissionsSelect<T extends boolean = true> {
         note?: T;
       };
   thanks?: T;
+  search?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -916,6 +1021,12 @@ export interface DrawingsSelect<T extends boolean = true> {
       };
   askHeading?: T;
   askText?: T;
+  search?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -931,6 +1042,12 @@ export interface PaintingsSelect<T extends boolean = true> {
   seriesText?: T;
   askHeading?: T;
   askText?: T;
+  search?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -946,6 +1063,12 @@ export interface AboutSelect<T extends boolean = true> {
   letterHeading?: T;
   letter?: T;
   letterBy?: T;
+  search?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -958,6 +1081,7 @@ export interface SiteSelect<T extends boolean = true> {
   description?: T;
   email?: T;
   instagram?: T;
+  area?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

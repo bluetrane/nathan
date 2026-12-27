@@ -1,0 +1,43 @@
+import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-sqlite'
+
+export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
+  await db.run(sql`ALTER TABLE \`media\` ADD \`sizes_share_url\` text;`)
+  await db.run(sql`ALTER TABLE \`media\` ADD \`sizes_share_width\` numeric;`)
+  await db.run(sql`ALTER TABLE \`media\` ADD \`sizes_share_height\` numeric;`)
+  await db.run(sql`ALTER TABLE \`media\` ADD \`sizes_share_mime_type\` text;`)
+  await db.run(sql`ALTER TABLE \`media\` ADD \`sizes_share_filesize\` numeric;`)
+  await db.run(sql`ALTER TABLE \`media\` ADD \`sizes_share_filename\` text;`)
+  await db.run(sql`CREATE INDEX \`media_sizes_share_sizes_share_filename_idx\` ON \`media\` (\`sizes_share_filename\`);`)
+  await db.run(sql`ALTER TABLE \`home\` ADD \`search_title\` text;`)
+  await db.run(sql`ALTER TABLE \`home\` ADD \`search_description\` text;`)
+  await db.run(sql`ALTER TABLE \`commissions\` ADD \`search_title\` text;`)
+  await db.run(sql`ALTER TABLE \`commissions\` ADD \`search_description\` text;`)
+  await db.run(sql`ALTER TABLE \`drawings\` ADD \`search_title\` text;`)
+  await db.run(sql`ALTER TABLE \`drawings\` ADD \`search_description\` text;`)
+  await db.run(sql`ALTER TABLE \`paintings\` ADD \`search_title\` text;`)
+  await db.run(sql`ALTER TABLE \`paintings\` ADD \`search_description\` text;`)
+  await db.run(sql`ALTER TABLE \`about\` ADD \`search_title\` text;`)
+  await db.run(sql`ALTER TABLE \`about\` ADD \`search_description\` text;`)
+  await db.run(sql`ALTER TABLE \`site\` ADD \`area\` text DEFAULT 'Atlanta, Georgia';`)
+}
+
+export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+  await db.run(sql`DROP INDEX \`media_sizes_share_sizes_share_filename_idx\`;`)
+  await db.run(sql`ALTER TABLE \`media\` DROP COLUMN \`sizes_share_url\`;`)
+  await db.run(sql`ALTER TABLE \`media\` DROP COLUMN \`sizes_share_width\`;`)
+  await db.run(sql`ALTER TABLE \`media\` DROP COLUMN \`sizes_share_height\`;`)
+  await db.run(sql`ALTER TABLE \`media\` DROP COLUMN \`sizes_share_mime_type\`;`)
+  await db.run(sql`ALTER TABLE \`media\` DROP COLUMN \`sizes_share_filesize\`;`)
+  await db.run(sql`ALTER TABLE \`media\` DROP COLUMN \`sizes_share_filename\`;`)
+  await db.run(sql`ALTER TABLE \`home\` DROP COLUMN \`search_title\`;`)
+  await db.run(sql`ALTER TABLE \`home\` DROP COLUMN \`search_description\`;`)
+  await db.run(sql`ALTER TABLE \`commissions\` DROP COLUMN \`search_title\`;`)
+  await db.run(sql`ALTER TABLE \`commissions\` DROP COLUMN \`search_description\`;`)
+  await db.run(sql`ALTER TABLE \`drawings\` DROP COLUMN \`search_title\`;`)
+  await db.run(sql`ALTER TABLE \`drawings\` DROP COLUMN \`search_description\`;`)
+  await db.run(sql`ALTER TABLE \`paintings\` DROP COLUMN \`search_title\`;`)
+  await db.run(sql`ALTER TABLE \`paintings\` DROP COLUMN \`search_description\`;`)
+  await db.run(sql`ALTER TABLE \`about\` DROP COLUMN \`search_title\`;`)
+  await db.run(sql`ALTER TABLE \`about\` DROP COLUMN \`search_description\`;`)
+  await db.run(sql`ALTER TABLE \`site\` DROP COLUMN \`area\`;`)
+}
