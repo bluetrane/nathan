@@ -1,5 +1,5 @@
 import { Closeups, Paragraphs, Photo, Slides, Start, Wall } from '@/components/ui'
-import { Prices, Steps } from '@/components/commission'
+import { Prices } from '@/components/commission'
 import { cms, getArtworks, photo, visible } from '@/lib/data'
 import type { Home } from '@/payload-types'
 
@@ -34,16 +34,31 @@ async function Block({ s }: { s: Section }) {
         </section>
       )
     }
-    case 'steps':
+    case 'steps': {
+      const m = photo(s.image)
       return (
-        <section className="band split">
+        <section className="band meeting">
           <div className="intro">
             <h2>{s.heading}</h2>
             <Paragraphs text={s.text} />
           </div>
-          <Steps />
+          {m && (
+            <figure data-reveal>
+              <Photo media={m} sizes="(max-width: 900px) 100vw, 58vw" />
+            </figure>
+          )}
+          <ol>
+            {s.steps?.map((step) => (
+              <li key={step.id} data-reveal>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          {s.linkLabel && <a href="/commissions">{s.linkLabel}</a>}
         </section>
       )
+    }
     case 'prices':
       return (
         <section className="band split">

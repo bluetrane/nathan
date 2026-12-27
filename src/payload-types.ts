@@ -557,6 +557,18 @@ export interface Home {
         | {
             heading?: string | null;
             text?: string | null;
+            image?: (number | null) | Media;
+            /**
+             * Up to three moments, one short sentence each. The full list lives on the Commissions page.
+             */
+            steps?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            linkLabel?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'steps';
@@ -687,6 +699,15 @@ export interface HomeSelect<T extends boolean = true> {
           | {
               heading?: T;
               text?: T;
+              image?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              linkLabel?: T;
               id?: T;
               blockName?: T;
             };

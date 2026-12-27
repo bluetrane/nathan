@@ -9,7 +9,13 @@ const text = { name: 'text', type: 'textarea' as const }
 const blocks: Block[] = [
   { slug: 'closeups', labels: { singular: 'Close-ups', plural: 'Close-ups' }, fields: [heading, text, { name: 'artwork', type: 'relationship', relationTo: 'artworks', required: true, admin: { description: 'Uses the close-ups saved on this piece.' } }] },
   { slug: 'story', labels: { singular: 'Family story', plural: 'Family stories' }, fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }, heading, text] },
-  { slug: 'steps', labels: { singular: 'How it works', plural: 'How it works' }, fields: [heading, text] },
+  { slug: 'steps', labels: { singular: 'How it works', plural: 'How it works' }, fields: [
+    heading,
+    text,
+    { name: 'image', type: 'upload', relationTo: 'media' },
+    { name: 'steps', type: 'array', maxRows: 3, admin: { description: 'Up to three moments, one short sentence each. The full list lives on the Commissions page.' }, fields: [{ name: 'title', type: 'text', required: true }, text] },
+    { name: 'linkLabel', type: 'text', defaultValue: 'How a commission works' },
+  ] },
   { slug: 'prices', labels: { singular: 'Prices', plural: 'Prices' }, fields: [heading, text] },
   { slug: 'gallery', labels: { singular: 'Gallery', plural: 'Galleries' }, fields: [heading, text, { name: 'group', type: 'select', required: true, options: [...groups] }] },
   { slug: 'letter', labels: { singular: 'Quote', plural: 'Quotes' }, fields: [{ name: 'quote', type: 'textarea', required: true }, { name: 'by', type: 'text' }, { name: 'linkLabel', type: 'text', defaultValue: 'Read the letter' }] },
