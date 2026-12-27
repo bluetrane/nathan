@@ -29,6 +29,16 @@ export const Inquiries: CollectionConfig = {
       admin: { position: 'sidebar', readOnly: true, description: 'Empty means no email has gone out. The inquiry is saved here either way.' },
     },
     {
+      name: 'receipt',
+      label: 'Confirmation to them',
+      type: 'select',
+      options: [
+        { label: 'Sent', value: 'sent' },
+        { label: 'Could not be sent', value: 'failed' },
+      ],
+      admin: { position: 'sidebar', readOnly: true, description: 'Empty means none was sent, for example because they had one in the last day.' },
+    },
+    {
       name: 'about',
       type: 'select',
       defaultValue: 'portrait',

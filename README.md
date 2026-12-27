@@ -25,7 +25,7 @@ The site is at http://localhost:3000 and the admin is at `/admin`. The first vis
 4. Generate a domain. The site picks up the address Railway reports; set `SITE_URL` only to override it. With a custom domain, set `SITE_URL` to the exact address people end up on, such as `https://www.example.com`, because links, previews and the sitemap use it.
 5. Open `/admin` straight away and create the first login, because whoever gets there first owns it.
 6. To fill a new site, open `/load` while signed in and choose the content file, which is kept outside this repository. It never changes a site that already has artwork.
-7. To email inquiries, verify the site's domain at [Resend](https://resend.com), set `RESEND_API_KEY` and `EMAIL_FROM` (an address on that domain, alone or as `Name <address>`), and fill in "Send inquiries to" under Contact details in the admin. Every inquiry is saved in the admin first, with a note of whether its email went out.
+7. To email inquiries, verify the site's domain at [Resend](https://resend.com), set `RESEND_API_KEY` and `EMAIL_FROM` (an address on that domain, alone or as `Name <address>`), and fill in "Send inquiries to" under Contact details in the admin. Every inquiry is saved in the admin first, with a note of whether its email went out. The sender gets a confirmation, at most one a day per address; its words and the thank-you window's are under Thank-you messages.
 
 Database changes apply when the site starts. Keep it to one replica, because SQLite lives on one volume.
 

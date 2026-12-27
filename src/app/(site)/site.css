@@ -206,7 +206,20 @@ input, textarea { width: 100%; padding: 9px 0; border: 0; border-bottom: 1px sol
 textarea { resize: vertical }
 form .start { justify-self: start }
 .trap { position: absolute; left: -9999px }
-.sent { font-size: 21px; font-weight: 300 }
+.problem:not(:empty) { margin-top: 22px; color: #a3231b }
+button.start:disabled { opacity: .55; cursor: default }
+
+/* The thank-you window */
+.thanks { max-width: min(560px, calc(100vw - 2 * var(--gutter))); padding: clamp(32px, 5vw, 60px); border: 0; background: var(--wall); color: var(--ink) }
+.thanks:modal { margin: auto; animation: arrive .7s var(--ease) }
+.thanks:not(:modal) { position: static; margin: 0 0 40px; padding: 0 }
+.thanks::backdrop { background: rgb(12 16 18 / .5); animation: arrive .5s ease }
+.thanks form { gap: 0; justify-items: start }
+.thanks p { margin-top: 18px; font-size: 17px }
+.thanks .mailed { font-size: 15px; color: var(--soft) }
+.thanks .start { margin-top: 32px }
+@keyframes arrive { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .thanks, .thanks::backdrop { animation: none !important } }
 
 @media (max-width: 900px) {
   .top { height: 72px }

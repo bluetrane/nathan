@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Prices, Steps } from '@/components/commission'
-import { Inquire } from '@/components/inquire'
+import { Inquire, type Sent } from '@/components/inquire'
 import { Paragraphs, Photo, Wall } from '@/components/ui'
 import { cms, getArtworks, photo } from '@/lib/data'
 import { inCity, pageMeta, ServiceData } from '@/lib/seo'
@@ -10,11 +10,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta({ path: '/portraits', title: `Family portrait paintings${await inCity()}`, description: c.text, image: photo(c.image), search: c.search })
 }
 
-type Props = { searchParams: Promise<{ sent?: string }> }
+type Props = { searchParams: Promise<Sent> }
 
 export default async function PortraitsPage({ searchParams }: Props) {
   const c = await (await cms()).findGlobal({ slug: 'commissions', depth: 1 })
-  const sent = (await searchParams).sent === '1'
+  const { sent } = await searchParams
   const image = photo(c.image)
   const [lead, ...others] = await getArtworks('portraits')
   const leadImage = photo(lead?.image)
@@ -94,7 +94,7 @@ export default async function PortraitsPage({ searchParams }: Props) {
         kind="portrait"
         heading="Start a portrait"
         text="Tell Nathan a little about who you have in mind, or just ask a question. He reads every note himself, and sending one commits you to nothing."
-        sent={sent ? c.thanks : null}
+        sent={sent}
       />
       <ServiceData path="/portraits" name="Painted portraits" type="Commissioned portrait painting" />
     </>

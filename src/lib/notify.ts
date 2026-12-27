@@ -50,3 +50,46 @@ export async function emailInquiry(doc: Inquiry) {
   }
   await record('failed')
 }
+
+const DAY = 86_400_000
+
+/**
+ * Anyone can type in someone else's address, so an address gets one confirmation a day,
+ * and a flood of notes cannot use up the day's email allowance that Nathan's own copies need.
+ */
+export async function receiptIsDue(email: string) {
+  const payload = await cms()
+  if (!process.env.RESEND_API_KEY || !(await payload.findGlobal({ slug: 'replies' })).receipt) return false
+  const { docs } = await payload.find({
+    collection: 'inquiries',
+    where: { receipt: { equals: 'sent' }, createdAt: { greater_than: new Date(Date.now() - DAY).toISOString() } },
+    limit: 30,
+    depth: 0,
+  })
+  return docs.length < 30 && !docs.some((d) => d.email.toLowerCase() === email.toLowerCase())
+}
+
+/** Thanks the person who wrote. It repeats nothing they typed except a name, and only if it reads like one. */
+export async function emailReceipt(doc: Inquiry) {
+  const payload = await cms()
+  const words = await payload.findGlobal({ slug: 'replies' })
+  const name = /^[\p{L}\p{M}'’. -]{1,40}$/u.test(doc.name) && !/\.\S/.test(doc.name) ? ` ${doc.name}` : ''
+  const message = `Hello${name},\n\n${words.emailText.trim()}`
+  const small =
+    'This confirmation was sent automatically, so a reply to it will not reach Nathan. He will write to you from his own address. If you did not write to him, you can ignore this email.'
+  let receipt: 'sent' | 'failed' = 'sent'
+  try {
+    await payload.sendEmail({
+      to: doc.email,
+      subject: words.emailSubject,
+      text: `${message}\n\n--\n${small}`,
+      html: `<div style="font: 16px/1.6 sans-serif; max-width: 34em"><div style="white-space: pre-wrap">${escape(message)}</div><p style="margin-top: 32px; font-size: 13px; color: #6b6968">${small}</p></div>`,
+      // Tells out-of-office replies and other robots not to answer.
+      headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' },
+    })
+  } catch (err) {
+    receipt = 'failed'
+    payload.logger.error({ err, msg: `The confirmation for inquiry ${doc.id} did not go out` })
+  }
+  await payload.update({ collection: 'inquiries', id: doc.id, data: { receipt } })
+}

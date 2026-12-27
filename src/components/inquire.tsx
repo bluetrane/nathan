@@ -1,3 +1,6 @@
+import { Paragraphs } from '@/components/ui'
+import { cms } from '@/lib/data'
+
 export const inquiries = {
   portrait: { page: '/portraits', id: 'inquire', question: 'Who would the portrait be of?', deadline: true },
   drawing: { page: '/drawings', id: 'ask-drawing', question: 'What would you like drawn?', deadline: true },
@@ -5,8 +8,28 @@ export const inquiries = {
 } as const
 export type Kind = keyof typeof inquiries
 
+/** What `?sent=` says in the address when a form is sent without JavaScript. */
+export type Sent = { sent?: string }
+
+/** The thank-you window. motion.js opens it over the page; without JavaScript it shows in place, above the form. */
+async function Thanks({ sent }: Sent) {
+  const words = await (await cms()).findGlobal({ slug: 'replies' })
+  return (
+    <dialog className="thanks" aria-labelledby="thanks-heading" open={sent === '1' || sent === 'mail'}>
+      <form method="dialog">
+        <h2 id="thanks-heading">{words.windowHeading}</h2>
+        <Paragraphs text={words.windowText} />
+        <p className="mailed" hidden={sent === '1'}>
+          A confirmation is on its way to your email. If you don’t see it, please look in your spam folder.
+        </p>
+        <button className="start">Close</button>
+      </form>
+    </dialog>
+  )
+}
+
 /** Each kind of work has its own form, so a visitor stays on the page they were sent to. */
-export function Inquire({ kind, heading, text, sent }: { kind: Kind; heading: string; text: string; sent?: string | null }) {
+export function Inquire({ kind, heading, text, sent }: { kind: Kind; heading: string; text: string } & Sent) {
   const { id, question, deadline } = inquiries[kind]
   const f = (name: string) => `${id}-${name}`
   return (
@@ -15,12 +38,9 @@ export function Inquire({ kind, heading, text, sent }: { kind: Kind; heading: st
         <h2>{heading}</h2>
         <p>{text}</p>
       </div>
-      {sent ? (
-        <p className="sent" role="status">
-          {sent}
-        </p>
-      ) : (
-        <form action="/inquire" method="post">
+      <div>
+        <Thanks sent={sent} />
+        <form action="/inquire" method="post" data-inquire>
           <input type="hidden" name="about" value={kind} />
           <label htmlFor={f('name')}>Your name</label>
           <input id={f('name')} name="name" autoComplete="name" required maxLength={120} />
@@ -40,11 +60,12 @@ export function Inquire({ kind, heading, text, sent }: { kind: Kind; heading: st
             <label htmlFor={f('website')}>Leave this empty</label>
             <input id={f('website')} name="website" tabIndex={-1} autoComplete="off" />
           </p>
+          <p className="problem" role="alert" />
           <button className="start" type="submit">
             Send to Nathan
           </button>
         </form>
-      )}
+      </div>
     </section>
   )
 }

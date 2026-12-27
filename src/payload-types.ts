@@ -97,6 +97,7 @@ export interface Config {
     drawings: Drawing;
     paintings: Painting;
     about: About;
+    replies: Reply;
     site: Site;
   };
   globalsSelect: {
@@ -105,6 +106,7 @@ export interface Config {
     drawings: DrawingsSelect<false> | DrawingsSelect<true>;
     paintings: PaintingsSelect<false> | PaintingsSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
+    replies: RepliesSelect<false> | RepliesSelect<true>;
     site: SiteSelect<false> | SiteSelect<true>;
   };
   locale: null;
@@ -259,6 +261,10 @@ export interface Inquiry {
    * Empty means no email has gone out. The inquiry is saved here either way.
    */
   emailed?: ('sent' | 'failed') | null;
+  /**
+   * Empty means none was sent, for example because they had one in the last day.
+   */
+  receipt?: ('sent' | 'failed') | null;
   about?: ('portrait' | 'drawing' | 'painting') | null;
   name: string;
   email: string;
@@ -492,6 +498,7 @@ export interface MediaSelect<T extends boolean = true> {
 export interface InquiriesSelect<T extends boolean = true> {
   stage?: T;
   emailed?: T;
+  receipt?: T;
   about?: T;
   name?: T;
   email?: T;
@@ -715,7 +722,6 @@ export interface Commission {
       | null;
     note?: string | null;
   };
-  thanks?: string | null;
   /**
    * Optional. Leave these empty and the site writes them from the page.
    */
@@ -827,6 +833,31 @@ export interface About {
      */
     description?: string | null;
   };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * What people see and receive as soon as they send you a note.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "replies".
+ */
+export interface Reply {
+  id: number;
+  windowHeading: string;
+  /**
+   * Opens in a window over the page. A line about the confirmation email is added when one is sent.
+   */
+  windowText: string;
+  /**
+   * At most one a day to the same address.
+   */
+  receipt?: boolean | null;
+  emailSubject: string;
+  /**
+   * Begins with "Hello" and their name. A line at the end says it was sent automatically and that replies to it do not reach you.
+   */
+  emailText: string;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -991,7 +1022,6 @@ export interface CommissionsSelect<T extends boolean = true> {
             };
         note?: T;
       };
-  thanks?: T;
   search?:
     | T
     | {
@@ -1069,6 +1099,20 @@ export interface AboutSelect<T extends boolean = true> {
         title?: T;
         description?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "replies_select".
+ */
+export interface RepliesSelect<T extends boolean = true> {
+  windowHeading?: T;
+  windowText?: T;
+  receipt?: T;
+  emailSubject?: T;
+  emailText?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

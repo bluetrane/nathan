@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inquire } from '@/components/inquire'
+import { Inquire, type Sent } from '@/components/inquire'
 import { Paragraphs, Photo, Placeholder, Wall } from '@/components/ui'
 import { cms, getArtworks, isDraftSite, photo } from '@/lib/data'
 import { pageMeta, ServiceData } from '@/lib/seo'
@@ -9,15 +9,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMeta({ path: '/drawings', title: 'House portraits in ink and watercolor', description: d.text, image: photo(d.kinds?.find((k) => !k.hidden && k.image)?.image), search: d.search })
 }
 
-type Props = { searchParams: Promise<{ sent?: string }> }
+type Props = { searchParams: Promise<Sent> }
 
 export default async function DrawingsPage({ searchParams }: Props) {
   const payload = await cms()
   const d = await payload.findGlobal({ slug: 'drawings', depth: 1 })
-  const { thanks } = await payload.findGlobal({ slug: 'commissions' })
   const works = await getArtworks('drawings')
   const kinds = d.kinds?.filter((k) => !k.hidden) ?? []
-  const sent = (await searchParams).sent === '1'
+  const { sent } = await searchParams
   return (
     <>
       <div className="band lede">
@@ -52,7 +51,7 @@ export default async function DrawingsPage({ searchParams }: Props) {
           <Wall works={works} />
         </section>
       )}
-      <Inquire kind="drawing" heading={d.askHeading ?? 'Ask about a drawing'} text={d.askText ?? ''} sent={sent ? thanks : null} />
+      <Inquire kind="drawing" heading={d.askHeading ?? 'Ask about a drawing'} text={d.askText ?? ''} sent={sent} />
       <ServiceData path="/drawings" name="Ink and watercolor drawings" type="Commissioned house portraits in ink and watercolor" />
     </>
   )

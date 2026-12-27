@@ -94,7 +94,6 @@ export const Commissions: GlobalConfig = {
         { name: 'note', type: 'textarea' },
       ],
     },
-    { name: 'thanks', label: 'Message after the form is sent', type: 'text', defaultValue: 'Thank you. Nathan will write back to you personally.' },
     search,
   ],
 }
@@ -156,5 +155,39 @@ export const Site: GlobalConfig = {
     { name: 'email', label: 'Send inquiries to', type: 'email', access: { read: ({ req }) => Boolean(req.user) } },
     { name: 'instagram', type: 'text', admin: { description: 'The full address, starting with https://' } },
     { name: 'area', label: 'Where Nathan works', type: 'text', defaultValue: 'Atlanta, Georgia', admin: { description: 'Shown at the foot of every page, and told to search engines.' } },
+  ],
+}
+
+export const Replies: GlobalConfig = {
+  slug: 'replies',
+  label: 'Thank-you messages',
+  access: { read: signedIn, update: signedIn },
+  admin: { group: 'Inbox', description: 'What people see and receive as soon as they send you a note.' },
+  fields: [
+    { name: 'windowHeading', label: 'Heading on the site', type: 'text', required: true, defaultValue: 'Thank you for writing to Nathan' },
+    {
+      name: 'windowText',
+      label: 'Message on the site',
+      type: 'textarea',
+      required: true,
+      defaultValue:
+        'It means a great deal to him that you spent time with his work and wanted to know more. He reads every note himself, and he will write back to you personally within 48 hours.',
+      admin: { description: 'Opens in a window over the page. A line about the confirmation email is added when one is sent.' },
+    },
+    { name: 'receipt', label: 'Send a confirmation email', type: 'checkbox', defaultValue: true, admin: { description: 'At most one a day to the same address.' } },
+    { name: 'emailSubject', label: 'Email subject', type: 'text', required: true, defaultValue: 'Thank you for your note' },
+    {
+      name: 'emailText',
+      label: 'Email message',
+      type: 'textarea',
+      required: true,
+      defaultValue: `Thank you for writing to me. It means a great deal that you spent time with my work and wanted to know more.
+
+Your note has arrived safely. I read every one myself, and I will write back to you personally within 48 hours.
+
+Warmly,
+Nathan`,
+      admin: { rows: 10, description: 'Begins with "Hello" and their name. A line at the end says it was sent automatically and that replies to it do not reach you.' },
+    },
   ],
 }

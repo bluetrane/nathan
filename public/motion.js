@@ -43,4 +43,44 @@
       if (go) list.scrollBy({ left: go.dataset.go * list.clientWidth * 0.7, behavior: calm.matches ? 'auto' : 'smooth' })
     })
   })
+
+  // A note is sent without leaving the page: the form stays, and the thank-you opens over it.
+  const thanks = document.querySelector('.thanks')
+  const thank = (mailed) => {
+    thanks.querySelector('.mailed').hidden = !mailed
+    thanks.removeAttribute('open')
+    thanks.showModal()
+  }
+  if (thanks) {
+    thanks.addEventListener('click', (e) => { if (e.target === thanks) thanks.close() })
+    if (thanks.open) {
+      thank(new URLSearchParams(location.search).get('sent') === 'mail')
+      history.replaceState(null, '', location.pathname)
+    }
+  }
+
+  document.querySelectorAll('form[data-inquire]').forEach((form) => {
+    const button = form.querySelector('button')
+    const problem = form.querySelector('.problem')
+    const label = button.textContent
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      if (button.disabled) return
+      button.disabled = true
+      button.textContent = 'Sending…'
+      problem.textContent = ''
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        const said = await res.json().catch(() => ({}))
+        if (res.ok) {
+          form.reset()
+          thank(said.mailed)
+        } else problem.textContent = said.problem || 'Your note could not be sent. Please try again in a moment.'
+      } catch {
+        problem.textContent = 'Your note could not be sent. Please check your connection and try again.'
+      }
+      button.disabled = false
+      button.textContent = label
+    })
+  })
 }
