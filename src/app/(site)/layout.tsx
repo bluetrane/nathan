@@ -3,6 +3,7 @@ import { Jost } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Start } from '@/components/ui'
 import { cms, isDraftSite } from '@/lib/data'
+import { siteURL } from '@/lib/siteURL'
 import './site.css'
 
 const sans = Jost({ subsets: ['latin'], variable: '--sans' })
@@ -13,7 +14,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 export async function generateMetadata(): Promise<Metadata> {
   const site = await (await cms()).findGlobal({ slug: 'site' })
   return {
-    metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
+    metadataBase: siteURL ? new URL(siteURL) : undefined,
     title: { default: 'Nathan Wakeman, portrait painter', template: '%s | Nathan Wakeman' },
     description: site.description,
     robots: isDraftSite ? { index: false, follow: false } : undefined,

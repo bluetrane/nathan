@@ -12,7 +12,8 @@ import { Inquiries } from './collections/Inquiries'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { About, Commissions, Drawings, Home, Paintings, Site } from './globals'
-import { dataDir } from './lib/dataDir'
+import { dataDir, dataWouldBeLost } from './lib/dataDir'
+import { siteURL } from './lib/siteURL'
 import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -20,11 +21,12 @@ const building = process.env.NEXT_PHASE === 'phase-production-build'
 
 if (!building) {
   if (process.env.NODE_ENV === 'production' && !process.env.PAYLOAD_SECRET) throw new Error('Set PAYLOAD_SECRET before starting the site.')
+  if (dataWouldBeLost) throw new Error('Attach a volume to this service, mounted at /data. Without one, every deploy would erase the site.')
   fs.mkdirSync(dataDir, { recursive: true })
 }
 
 export default buildConfig({
-  serverURL: process.env.SITE_URL || '',
+  serverURL: siteURL,
   admin: {
     user: Users.slug,
     avatar: 'default',

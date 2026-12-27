@@ -1,4 +1,5 @@
 import { cms } from '@/lib/data'
+import { siteURL } from '@/lib/siteURL'
 import type { Inquiry } from '@/payload-types'
 
 const kinds = { portrait: 'portrait', drawing: 'ink and watercolor', painting: 'painting' }
@@ -26,7 +27,7 @@ export async function emailInquiry(doc: Inquiry) {
     doc.deadline && `Needed by: ${doc.deadline}`,
     [`Email: ${doc.email}`, doc.phone && `Phone: ${doc.phone}`].filter(Boolean).join('\n'),
     `Reply to this email to answer ${doc.name}.`,
-    process.env.SITE_URL && `Saved at ${process.env.SITE_URL}/admin/collections/inquiries/${doc.id}`,
+    siteURL && `Saved at ${siteURL}/admin/collections/inquiries/${doc.id}`,
   ]
     .filter(Boolean)
     .join('\n\n')
