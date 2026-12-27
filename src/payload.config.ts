@@ -13,6 +13,7 @@ import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { About, Commissions, Drawings, Home, Paintings, Site } from './globals'
 import { dataDir, dataWouldBeLost } from './lib/dataDir'
+import { sender } from './lib/sender'
 import { siteURL } from './lib/siteURL'
 import { migrations } from './migrations'
 
@@ -24,6 +25,8 @@ if (!building) {
   if (dataWouldBeLost) throw new Error('Attach a volume to this service, mounted at /data. Without one, every deploy would erase the site.')
   fs.mkdirSync(dataDir, { recursive: true })
 }
+
+const from = sender(process.env.EMAIL_FROM)
 
 export default buildConfig({
   serverURL: siteURL,
@@ -46,8 +49,8 @@ export default buildConfig({
   email: process.env.RESEND_API_KEY
     ? resendAdapter({
         apiKey: process.env.RESEND_API_KEY,
-        defaultFromName: 'Nathan Wakeman website',
-        defaultFromAddress: process.env.EMAIL_FROM || 'onboarding@resend.dev',
+        defaultFromName: from.name,
+        defaultFromAddress: from.address,
       })
     : undefined,
   graphQL: { disable: true },
