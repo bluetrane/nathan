@@ -12,11 +12,10 @@ async function Block({ s }: { s: Section }) {
       if (!work?.details?.length) return null
       return (
         <section className="band">
-          <div className="intro" data-reveal>
+          <Closeups work={work}>
             <h2>{s.heading}</h2>
             <Paragraphs text={s.text} />
-          </div>
-          <Closeups work={work} />
+          </Closeups>
         </section>
       )
     }
@@ -37,8 +36,8 @@ async function Block({ s }: { s: Section }) {
     }
     case 'steps':
       return (
-        <section className="band">
-          <div className="intro" data-reveal>
+        <section className="band split">
+          <div className="intro">
             <h2>{s.heading}</h2>
             <Paragraphs text={s.text} />
           </div>
@@ -47,13 +46,15 @@ async function Block({ s }: { s: Section }) {
       )
     case 'prices':
       return (
-        <section className="band">
-          <div className="intro" data-reveal>
+        <section className="band split">
+          <div className="intro">
             <h2>{s.heading}</h2>
             <Paragraphs text={s.text} />
           </div>
-          <Prices />
-          <Start />
+          <div>
+            <Prices />
+            <Start />
+          </div>
         </section>
       )
     case 'gallery': {
@@ -61,8 +62,8 @@ async function Block({ s }: { s: Section }) {
       if (!works.length) return null
       const night = s.group === 'night'
       return (
-        <section className={night ? 'band night' : 'band'} data-night={night || undefined}>
-          <div className="intro" data-reveal>
+        <section className={night ? 'band night' : 'band'}>
+          <div className="intro">
             <h2>{s.heading}</h2>
             <Paragraphs text={s.text} />
           </div>
@@ -90,22 +91,22 @@ export default async function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="words">
-          <h1>{home.hero?.heading ?? 'Nathan Wakeman'}</h1>
-          <Paragraphs text={home.hero?.text} />
-          <Start>{home.hero?.button}</Start>
-        </div>
         {image && (
           <figure>
-            <Photo media={image} sizes="(max-width: 900px) 100vw, 66vw" eager />
+            <Photo media={image} sizes="(max-width: 900px) 100vw, 75vw" eager />
             {work && (
               <figcaption>
                 <a href={`/work/${work.slug}`}>{work.title}</a>
-                {work.year && `, ${work.year}`}
+                {work.year && <span>{work.year}</span>}
               </figcaption>
             )}
           </figure>
         )}
+        <div className="words" data-reveal>
+          <h1>{home.hero?.heading ?? 'Nathan Wakeman'}</h1>
+          <Paragraphs text={home.hero?.text} />
+          <Start>{home.hero?.button}</Start>
+        </div>
       </section>
       {home.sections?.map((s) => (
         <Block key={s.id} s={s} />

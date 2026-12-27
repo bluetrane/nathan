@@ -17,13 +17,6 @@
     )
     document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el))
 
-    // The room dims while the night scenes hold the middle of the screen.
-    const dim = new IntersectionObserver(
-      (entries) => entries.forEach((e) => root.classList.toggle('dim', e.isIntersecting)),
-      { rootMargin: '-45% 0px -45% 0px' },
-    )
-    document.querySelectorAll('[data-night]').forEach((el) => dim.observe(el))
-
     // Close-ups drift inside their frames, as if you were leaning past the canvas.
     const frames = [...document.querySelectorAll('.closeups .window')]
     let queued = false
@@ -33,7 +26,7 @@
         const b = f.getBoundingClientRect()
         if (!b.height || b.bottom < 0 || b.top > innerHeight) continue
         const p = (innerHeight - b.top) / (innerHeight + b.height)
-        f.firstElementChild.style.transform = `translate3d(0, ${(-19.3 * p).toFixed(2)}%, 0)`
+        f.firstElementChild.style.transform = `translate3d(0, ${(-13.7 * p).toFixed(2)}%, 0)`
       }
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(drift) } }

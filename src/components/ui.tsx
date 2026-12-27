@@ -82,14 +82,14 @@ export function Slides({ works, label }: { works: Artwork[]; label: string }) {
         })}
       </ul>
       <div className="arrows">
-        <button type="button" data-go="-1" aria-label="Previous painting">←</button>
-        <button type="button" data-go="1" aria-label="Next painting">→</button>
+        <button type="button" data-go="-1" aria-label="Previous painting">Previous</button>
+        <button type="button" data-go="1" aria-label="Next painting">Next</button>
       </div>
     </div>
   )
 }
 
-export function Closeups({ work }: { work: Artwork }) {
+export function Closeups({ work, children }: { work: Artwork; children?: ReactNode }) {
   const items = (work.details ?? []).flatMap((d) => {
     const m = photo(d.image)
     return m ? [{ m, caption: d.caption, id: d.id }] : []
@@ -97,8 +97,9 @@ export function Closeups({ work }: { work: Artwork }) {
   if (!items.length) return null
   return (
     <div className="closeups">
+      <div className="intro">{children}</div>
       {items.map(({ m, caption, id }) => (
-        <figure key={id}>
+        <figure key={id} data-reveal>
           <div className="window">
             <Photo media={m} sizes="(max-width: 700px) 100vw, 50vw" className="drift" />
           </div>

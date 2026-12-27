@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { Hanken_Grotesk, Ibarra_Real_Nova } from 'next/font/google'
+import { Jost } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Start } from '@/components/ui'
 import { cms, isDraftSite } from '@/lib/data'
 import './site.css'
 
-const display = Ibarra_Real_Nova({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--display' })
-const body = Hanken_Grotesk({ subsets: ['latin'], variable: '--body' })
+const sans = Jost({ subsets: ['latin'], variable: '--sans' })
 
 export const dynamic = 'force-dynamic'
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f6f6f4' }
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#ffffff' }
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await (await cms()).findGlobal({ slug: 'site' })
@@ -36,7 +35,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   ))
   return (
     // motion.js adds a class to <html> before React runs.
-    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en" className={sans.variable} suppressHydrationWarning>
       <head>
         <script src="/motion.js" defer />
       </head>

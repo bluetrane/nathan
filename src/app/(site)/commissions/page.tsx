@@ -24,12 +24,13 @@ export default async function CommissionsPage({ searchParams }: Props) {
           </div>
         )}
       </div>
-      <section className="band">
+      <section className="band split">
         <h2>How it works</h2>
         <Steps />
       </section>
-      <section className="band">
+      <section className="band split">
         <h2>Prices</h2>
+        <div>
         <Prices />
         {c.deposit && (
           <div className="deposit">
@@ -37,8 +38,9 @@ export default async function CommissionsPage({ searchParams }: Props) {
             <Paragraphs text={c.deposit} />
           </div>
         )}
+        </div>
       </section>
-      <section className="band inquire" id="inquire">
+      <section className="band split inquire" id="inquire">
         <div>
           <h2>Start a portrait</h2>
           <p>Tell Nathan a little about who you have in mind. He reads every note himself.</p>

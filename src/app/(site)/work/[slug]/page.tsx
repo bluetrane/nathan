@@ -86,8 +86,9 @@ export default async function PiecePage({ params }: Props) {
 
       {!!work.details?.length && (
         <section className="band">
-          <h2>Up close</h2>
-          <Closeups work={work} />
+          <Closeups work={work}>
+            <h2>Up close</h2>
+          </Closeups>
         </section>
       )}
 
