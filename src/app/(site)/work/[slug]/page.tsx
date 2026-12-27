@@ -106,6 +106,14 @@ export default async function PiecePage({ params }: Props) {
         </section>
       )}
 
+      {portrait && (
+        <section className="band ask">
+          <h2>Have someone in mind?</h2>
+          <a href="/commissions#prices">See prices</a>
+          <Start />
+        </section>
+      )}
+
       {more.length > 0 && (
         <section className="band">
           <h2>More work</h2>

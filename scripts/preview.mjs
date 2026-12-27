@@ -44,6 +44,7 @@ const relink = (h) =>
     .replace(/<script\b[\s\S]*?<\/script>/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replaceAll('href="/commissions#inquire"', 'href="#inquire"')
+    .replaceAll('href="/commissions#prices"', 'href="#prices"')
     .replace(/href="(\/[^"#]*)"/g, (_, u) => `href="#${id(u)}"`)
 
 let css = ''
@@ -71,7 +72,7 @@ fs.writeFileSync(
 <head>
 <meta charset="utf-8">
 <title>Nathan Wakeman site draft</title>
-<meta name="claude:search" content="A design draft of a portrait painter's website, with a homepage, a gallery of paintings, a page for each piece, commission prices and an inquiry form. Off-white gallery walls, serif headings and one gold button.">
+<meta name="claude:search" content="A design draft of a portrait painter's website, with a homepage, a gallery of paintings, a page for each piece, commission prices and an inquiry form. White gallery walls, thin sans serif headings and black buttons.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>${css}
 .view[hidden] { display: none }</style>
@@ -85,15 +86,27 @@ ${footer}
 <script>
 {
   const views = [...document.querySelectorAll('.view')]
+  // Links open a page at the top. Back and forward return to where the reader was.
+  const parts = { inquire: 'commissions', prices: 'commissions' }
+  const here = () => location.hash.slice(1) || 'home'
+  const places = {}
+  let now = here()
+  let fresh = true
+  history.scrollRestoration = 'manual'
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a[href^="#"]')) { places[now] = scrollY; fresh = true }
+  })
   const show = () => {
-    const want = location.hash.slice(1) || 'home'
-    const name = want === 'inquire' ? 'commissions' : want
+    const want = here()
+    const name = parts[want] ?? want
     const view = views.find((v) => v.dataset.view === name)
     if (!view) return
     views.forEach((v) => { v.hidden = v !== view })
     document.querySelector('.menu').open = false
-    scrollTo(0, 0)
-    if (want === 'inquire') document.getElementById('inquire').scrollIntoView()
+    scrollTo(0, fresh ? 0 : (places[want] ?? 0))
+    if (fresh && parts[want]) document.getElementById(want).scrollIntoView()
+    now = want
+    fresh = false
     dispatchEvent(new Event('scroll'))
   }
   addEventListener('hashchange', () => (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(show) : show()))

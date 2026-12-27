@@ -628,6 +628,7 @@ export interface Commission {
   heading?: string | null;
   text?: string | null;
   image?: (number | null) | Media;
+  imageCaption?: string | null;
   steps?:
     | {
         title: string;
@@ -781,6 +782,7 @@ export interface CommissionsSelect<T extends boolean = true> {
   heading?: T;
   text?: T;
   image?: T;
+  imageCaption?: T;
   steps?:
     | T
     | {

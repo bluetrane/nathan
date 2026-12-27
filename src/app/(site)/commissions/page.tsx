@@ -19,16 +19,17 @@ export default async function CommissionsPage({ searchParams }: Props) {
           <Paragraphs text={c.text} />
         </div>
         {image && (
-          <div className="window">
+          <figure>
             <Photo media={image} sizes="(max-width: 900px) 100vw, 55vw" eager />
-          </div>
+            {c.imageCaption && <figcaption>{c.imageCaption}</figcaption>}
+          </figure>
         )}
       </div>
       <section className="band split">
         <h2>How it works</h2>
         <Steps />
       </section>
-      <section className="band split">
+      <section className="band split" id="prices">
         <h2>Prices</h2>
         <div>
           <Prices />
@@ -63,7 +64,7 @@ export default async function CommissionsPage({ searchParams }: Props) {
       <section className="band split inquire" id="inquire">
         <div>
           <h2>Start a portrait</h2>
-          <p>Tell Nathan a little about who you have in mind. He reads every note himself.</p>
+          <p>Tell Nathan a little about who you have in mind, or just ask a question. He reads every note himself, and sending one commits you to nothing.</p>
         </div>
         {sent ? (
           <p className="sent" role="status">

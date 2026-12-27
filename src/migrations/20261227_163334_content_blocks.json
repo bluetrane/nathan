@@ -3145,6 +3145,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "image_caption": {
+          "name": "image_caption",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "price_note": {
           "name": "price_note",
           "type": "text",
@@ -3388,6 +3395,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "f2b790ae-8ae4-47aa-a387-9f836221552d",
+  "id": "372ffcab-3311-43ff-9496-ea4ead0dd0c1",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

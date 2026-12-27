@@ -51,6 +51,7 @@ export const Commissions: GlobalConfig = {
     heading,
     text,
     { name: 'image', type: 'upload', relationTo: 'media' },
+    { name: 'imageCaption', label: 'Caption under the photo', type: 'text' },
     {
       name: 'steps',
       label: 'How Nathan works',
