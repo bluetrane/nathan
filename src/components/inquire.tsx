@@ -20,7 +20,7 @@ async function Thanks({ sent }: Sent) {
         <h2 id="thanks-heading">{words.windowHeading}</h2>
         <Paragraphs text={words.windowText} />
         <p className="mailed" hidden={sent === '1'}>
-          A confirmation is on its way to your email. If you don’t see it, please look in your spam folder.
+          A short confirmation is on its way to your email too. If you don’t see it, have a look in your spam folder.
         </p>
         <button className="start">Close</button>
       </form>

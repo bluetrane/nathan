@@ -76,7 +76,7 @@ export async function emailReceipt(doc: Inquiry) {
   const name = /^[\p{L}\p{M}'’. -]{1,40}$/u.test(doc.name) && !/\.\S/.test(doc.name) ? ` ${doc.name}` : ''
   const message = `Hello${name},\n\n${words.emailText.trim()}`
   const small =
-    'This confirmation was sent automatically, so a reply to it will not reach Nathan. He will write to you from his own address. If you did not write to him, you can ignore this email.'
+    'This confirmation is sent automatically, so a reply to it won’t reach me. I’ll write to you from my own address. If you didn’t write to me, you can ignore this email.'
   let receipt: 'sent' | 'failed' = 'sent'
   try {
     await payload.sendEmail({
