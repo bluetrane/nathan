@@ -12,6 +12,7 @@ export default async function DrawingsPage({ searchParams }: Props) {
   const d = await payload.findGlobal({ slug: 'drawings', depth: 1 })
   const { thanks } = await payload.findGlobal({ slug: 'commissions' })
   const works = await getArtworks('drawings')
+  const kinds = d.kinds?.filter((k) => !k.hidden) ?? []
   const sent = (await searchParams).sent === '1'
   return (
     <>
@@ -25,12 +26,12 @@ export default async function DrawingsPage({ searchParams }: Props) {
         </div>
       </div>
       <div className="kinds">
-        {d.kinds?.map((k) => {
+        {kinds.map((k) => {
           const m = photo(k.image)
           return (
             <section key={k.id} className="band story">
               <figure data-reveal>
-                {m ? <Photo media={m} sizes="(max-width: 900px) 100vw, 55vw" /> : <Placeholder ratio="4 / 3">{`An example to come: ${k.title.toLowerCase()}`}</Placeholder>}
+                {m ? <Photo media={m} sizes={kinds.length === 1 ? '100vw' : '(max-width: 900px) 100vw, 55vw'} eager={kinds.length === 1} /> : <Placeholder ratio="4 / 3">{`An example to come: ${k.title.toLowerCase()}`}</Placeholder>}
               </figure>
               <div data-reveal>
                 <h2>{k.title}</h2>
@@ -43,7 +44,7 @@ export default async function DrawingsPage({ searchParams }: Props) {
       </div>
       {works.length > 0 && (
         <section className="band">
-          <h2>More drawings</h2>
+          <h2>More in watercolor</h2>
           <Wall works={works} />
         </section>
       )}

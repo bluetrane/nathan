@@ -50,6 +50,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	\`text\` text,
   	\`price\` text,
   	\`image_id\` integer,
+  	\`hidden\` integer DEFAULT false,
   	FOREIGN KEY (\`image_id\`) REFERENCES \`media\`(\`id\`) ON UPDATE no action ON DELETE set null,
   	FOREIGN KEY (\`_parent_id\`) REFERENCES \`drawings\`(\`id\`) ON UPDATE no action ON DELETE cascade
   );

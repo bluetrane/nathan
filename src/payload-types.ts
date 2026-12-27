@@ -702,6 +702,10 @@ export interface Drawing {
          */
         price?: string | null;
         image?: (number | null) | Media;
+        /**
+         * Keeps the words here but takes them off the site. Untick it when there is a picture to show.
+         */
+        hidden?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -907,6 +911,7 @@ export interface DrawingsSelect<T extends boolean = true> {
         text?: T;
         price?: T;
         image?: T;
+        hidden?: T;
         id?: T;
       };
   askHeading?: T;

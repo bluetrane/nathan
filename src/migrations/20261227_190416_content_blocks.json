@@ -3441,6 +3441,14 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
+        },
+        "hidden": {
+          "name": "hidden",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": false
         }
       },
       "indexes": {
@@ -3787,6 +3795,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "7a43bd69-5c33-4de3-9674-2730c09c7055",
+  "id": "36d6f317-d6f9-4959-b7b8-849e261bb27f",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

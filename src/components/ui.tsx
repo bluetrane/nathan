@@ -44,6 +44,16 @@ export function Paragraphs({ text, className }: { text?: string | null; classNam
   )
 }
 
+function Caption({ work }: { work: Artwork }) {
+  const label = [work.medium, work.size].filter(Boolean).join(', ')
+  return (
+    <span>
+      {work.title}
+      {label && <small>{label}</small>}
+    </span>
+  )
+}
+
 /** Paintings in rows of equal height. Every piece is shown whole. */
 export function Wall({ works }: { works: Artwork[] }) {
   return (
@@ -55,7 +65,7 @@ export function Wall({ works }: { works: Artwork[] }) {
           <li key={w.id} style={{ '--r': m.width / m.height } as CSSProperties} data-reveal>
             <a href={`/work/${w.slug}`}>
               <Photo media={m} sizes="(max-width: 700px) 60vw, 40vw" />
-              <span>{w.title}</span>
+              <Caption work={w} />
             </a>
           </li>
         )
@@ -75,10 +85,7 @@ export function Slides({ works, label }: { works: Artwork[]; label: string }) {
             <li key={w.id}>
               <a href={`/work/${w.slug}`}>
                 <Photo media={m} sizes="(max-width: 700px) 86vw, 900px" />
-                <span>
-                  {w.title}
-                  {(w.medium || w.size) && <small>{[w.medium, w.size].filter(Boolean).join(', ')}</small>}
-                </span>
+                <Caption work={w} />
               </a>
             </li>
           )

@@ -109,6 +109,7 @@ export const Drawings: GlobalConfig = {
         text,
         { name: 'price', type: 'text', admin: { description: 'Leave empty to say nothing about price.' } },
         { name: 'image', label: 'Example', type: 'upload', relationTo: 'media' },
+        { name: 'hidden', label: 'Hide this for now', type: 'checkbox', defaultValue: false, admin: { description: 'Keeps the words here but takes them off the site. Untick it when there is a picture to show.' } },
       ],
     },
     ...ask,

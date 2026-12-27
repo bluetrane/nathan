@@ -119,6 +119,10 @@ figcaption a:hover { text-decoration: underline }
 .kinds .story:nth-child(even) { grid-template-columns: 4fr 6fr }
 .kinds .story:nth-child(even) figure { order: 2 }
 .kinds img { max-height: 84svh; width: auto }
+.kinds .story:only-child { grid-template-columns: minmax(0, 1fr); row-gap: 32px }
+.kinds .story:only-child img { width: 100%; max-height: none }
+.kinds .story:only-child > div { display: grid; grid-template-columns: 6fr 4fr; column-gap: clamp(24px, 4vw, 72px) }
+.kinds .story:only-child > div > :not(h2) { grid-column: 2 }
 
 /* How it begins: a picture with three moments beneath it. Phones get their own order and spacing below. */
 .meeting { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(16px, 2vw, 32px) }
@@ -150,7 +154,7 @@ figcaption a:hover { text-decoration: underline }
 .wall a, .slides a { display: block; text-decoration: none }
 .wall img { width: 100%; aspect-ratio: var(--r) }
 .wall span, .slides span { display: block; margin-top: 12px; font-size: 14px; color: var(--soft) }
-.slides small { display: block; margin-top: 2px; font-size: 13px }
+.wall small, .slides small { display: block; color: inherit; margin-top: 2px; font-size: 13px }
 .wall a:hover span, .slides a:hover span { text-decoration: underline }
 
 /* Night scenes: a separate, darker room */
@@ -211,6 +215,7 @@ form .start { justify-self: start }
   .menu { display: block }
   .split, .lede, .story, .story.head, .kinds .story:nth-child(even), .about-piece { grid-template-columns: minmax(0, 1fr) }
   .kinds .story:nth-child(even) figure { order: 0 }
+  .kinds .story:only-child > div { display: block }
   .piece { padding: 0; width: 100% }
   .piece img { width: 100%; max-height: none }
   .words { justify-items: start; text-align: start; gap: 16px; padding-top: 44px }
