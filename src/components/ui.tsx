@@ -75,7 +75,10 @@ export function Slides({ works, label }: { works: Artwork[]; label: string }) {
             <li key={w.id}>
               <a href={`/work/${w.slug}`}>
                 <Photo media={m} sizes="(max-width: 700px) 86vw, 900px" />
-                <span>{w.title}</span>
+                <span>
+                  {w.title}
+                  {(w.medium || w.size) && <small>{[w.medium, w.size].filter(Boolean).join(', ')}</small>}
+                </span>
               </a>
             </li>
           )

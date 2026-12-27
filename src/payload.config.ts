@@ -1,5 +1,5 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
-import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
+import { resendAdapter } from '@payloadcms/email-resend'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import fs from 'fs'
 import path from 'path'
@@ -41,15 +41,11 @@ export default buildConfig({
     push: false,
     prodMigrations: migrations,
   }),
-  email: process.env.SMTP_HOST
-    ? nodemailerAdapter({
-        defaultFromName: 'Nathan Wakeman',
-        defaultFromAddress: process.env.EMAIL_FROM || process.env.SMTP_USER || '',
-        transportOptions: {
-          host: process.env.SMTP_HOST,
-          port: Number(process.env.SMTP_PORT || 587),
-          auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-        },
+  email: process.env.RESEND_API_KEY
+    ? resendAdapter({
+        apiKey: process.env.RESEND_API_KEY,
+        defaultFromName: 'Nathan Wakeman website',
+        defaultFromAddress: process.env.EMAIL_FROM || 'onboarding@resend.dev',
       })
     : undefined,
   graphQL: { disable: true },

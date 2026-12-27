@@ -1219,6 +1219,13 @@
           "autoincrement": false,
           "default": "'new'"
         },
+        "emailed": {
+          "name": "emailed",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "about": {
           "name": "about",
           "type": "text",
@@ -3780,6 +3787,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "53cde841-cbb1-4ba7-9cf3-52af16a6e991",
+  "id": "7a43bd69-5c33-4de3-9674-2730c09c7055",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

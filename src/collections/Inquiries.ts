@@ -4,30 +4,9 @@ import { signedIn } from '../access'
 export const Inquiries: CollectionConfig = {
   slug: 'inquiries',
   labels: { singular: 'Inquiry', plural: 'Inquiries' },
-  admin: { useAsTitle: 'name', group: 'Inbox', defaultColumns: ['name', 'about', 'subject', 'stage', 'createdAt'] },
+  admin: { useAsTitle: 'name', group: 'Inbox', defaultColumns: ['name', 'about', 'subject', 'stage', 'emailed', 'createdAt'] },
   // The public form saves through the server, so nothing here is open to visitors.
   access: { read: signedIn, create: signedIn, update: signedIn, delete: signedIn },
-  hooks: {
-    afterChange: [
-      async ({ doc, operation, req }) => {
-        if (operation !== 'create' || !process.env.SMTP_HOST) return
-        const site = await req.payload.findGlobal({ slug: 'site', req })
-        if (!site.email) return
-        try {
-          await req.payload.sendEmail({
-            to: site.email,
-            replyTo: doc.email,
-            subject: `New ${doc.about || 'portrait'} inquiry from ${doc.name}`,
-            text: [doc.subject, doc.deadline && `Deadline: ${doc.deadline}`, doc.message, `Reply to: ${doc.email} ${doc.phone || ''}`]
-              .filter(Boolean)
-              .join('\n\n'),
-          })
-        } catch (err) {
-          req.payload.logger.error({ err, msg: 'Inquiry was saved but the email could not be sent' })
-        }
-      },
-    ],
-  },
   fields: [
     {
       name: 'stage',
@@ -38,6 +17,16 @@ export const Inquiries: CollectionConfig = {
         value: v,
       })),
       admin: { position: 'sidebar' },
+    },
+    {
+      name: 'emailed',
+      label: 'Email to you',
+      type: 'select',
+      options: [
+        { label: 'Sent', value: 'sent' },
+        { label: 'Could not be sent', value: 'failed' },
+      ],
+      admin: { position: 'sidebar', readOnly: true, description: 'Empty means no email has gone out. The inquiry is saved here either way.' },
     },
     {
       name: 'about',

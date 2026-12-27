@@ -1,5 +1,7 @@
+import { after } from 'next/server'
 import { inquiries, type Kind } from '@/components/inquire'
 import { cms } from '@/lib/data'
+import { emailInquiry } from '@/lib/notify'
 
 const recent = new Map<string, number[]>()
 const HOUR = 3_600_000
@@ -35,9 +37,11 @@ export async function POST(req: Request) {
     subject: get('subject', 3000),
     deadline: get('deadline', 120),
   }
-  if (!data.name || !data.subject || !/^\S+@\S+\.\S+$/.test(data.email))
+  if (!data.name || !data.subject || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(data.email))
     return new Response('Please go back and fill in your name, email, and what you have in mind.', { status: 400 })
 
-  await (await cms()).create({ collection: 'inquiries', data })
+  // Saved first. The email follows once the visitor has their answer, so a mail problem never loses a note.
+  const saved = await (await cms()).create({ collection: 'inquiries', data })
+  after(() => emailInquiry(saved))
   return go(thanks)
 }

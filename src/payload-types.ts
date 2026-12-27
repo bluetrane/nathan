@@ -244,6 +244,10 @@ export interface Media {
 export interface Inquiry {
   id: number;
   stage?: ('new' | 'replied' | 'booked' | 'painting' | 'delivered' | 'closed') | null;
+  /**
+   * Empty means no email has gone out. The inquiry is saved here either way.
+   */
+  emailed?: ('sent' | 'failed') | null;
   about?: ('portrait' | 'drawing' | 'painting') | null;
   name: string;
   email: string;
@@ -466,6 +470,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface InquiriesSelect<T extends boolean = true> {
   stage?: T;
+  emailed?: T;
   about?: T;
   name?: T;
   email?: T;

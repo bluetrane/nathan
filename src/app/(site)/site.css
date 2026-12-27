@@ -150,6 +150,7 @@ figcaption a:hover { text-decoration: underline }
 .wall a, .slides a { display: block; text-decoration: none }
 .wall img { width: 100%; aspect-ratio: var(--r) }
 .wall span, .slides span { display: block; margin-top: 12px; font-size: 14px; color: var(--soft) }
+.slides small { display: block; margin-top: 2px; font-size: 13px }
 .wall a:hover span, .slides a:hover span { text-decoration: underline }
 
 /* Night scenes: a separate, darker room */
@@ -178,7 +179,7 @@ figcaption a:hover { text-decoration: underline }
 .about-piece .start { margin-top: 28px }
 .about-piece h2 { font-size: 16px; font-weight: 400; margin-bottom: 14px }
 .note-text p { font-size: 19px; font-weight: 300; line-height: 1.7 }
-.process { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px clamp(20px, 3vw, 48px) }
+.process { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; gap: 40px clamp(20px, 3vw, 48px) }
 .process li { display: grid; gap: 14px; align-content: start; max-width: 760px }
 .process img { width: 100% }
 .process time { font-size: 14px; color: var(--soft) }

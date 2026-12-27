@@ -23,7 +23,7 @@ The site is at http://localhost:3000 and the admin is at `/admin`. The first vis
 2. Add a volume mounted at `/data`, and set `DATA_DIR=/data`. It holds the database and every photo, so turn on backups for it.
 3. Set `PAYLOAD_SECRET` (`openssl rand -hex 32`) and `SITE_URL`.
 4. Open `/admin` straight away and create the first login, because whoever gets there first owns it.
-5. To email inquiries, set the `SMTP_*` values and fill in Contact details in the admin. Inquiries are always saved in the admin too.
+5. To email inquiries, verify the site's domain at [Resend](https://resend.com), set `RESEND_API_KEY` and `EMAIL_FROM` (an address on that domain), and fill in "Send inquiries to" under Contact details in the admin. Every inquiry is saved in the admin first, with a note of whether its email went out.
 
 Database changes apply when the site starts. Keep it to one replica, because SQLite lives on one volume.
 
