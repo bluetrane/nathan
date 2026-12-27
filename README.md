@@ -22,7 +22,7 @@ The site is at http://localhost:3000 and the admin is at `/admin`. The first vis
 1. Create a service from this repository. `railway.json` sets the build, start, and health check.
 2. Add a volume mounted at `/data`. It holds the database and every photo, so turn on backups for it. The site refuses to start on Railway without one.
 3. Set `PAYLOAD_SECRET` (`openssl rand -hex 32`). For a draft, also set `DRAFT_SITE=1` and `DRAFT_PASSWORD`.
-4. Generate a domain. The site picks up the address Railway reports; set `SITE_URL` only to override it.
+4. Generate a domain. The site picks up the address Railway reports; set `SITE_URL` only to override it. With a custom domain, set `SITE_URL` to the exact address people end up on, such as `https://www.example.com`, because links, previews and the sitemap use it.
 5. Open `/admin` straight away and create the first login, because whoever gets there first owns it.
 6. To fill a new site, open `/load` while signed in and choose the content file, which is kept outside this repository. It never changes a site that already has artwork.
 7. To email inquiries, verify the site's domain at [Resend](https://resend.com), set `RESEND_API_KEY` and `EMAIL_FROM` (an address on that domain), and fill in "Send inquiries to" under Contact details in the admin. Every inquiry is saved in the admin first, with a note of whether its email went out.
